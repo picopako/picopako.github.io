@@ -1,4 +1,25 @@
 const games = document.querySelector('.games');
+// Draft cards are only visible in the explicitly enabled localhost preview.
+const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+  new URLSearchParams(location.search).get('preview') === '1';
+if (localPreview) {
+  const pending = games.querySelectorAll('article[data-pending]');
+  document.querySelector('.draft-notice').hidden = pending.length === 0;
+  for (const card of pending) {
+    card.hidden = false;
+    for (const link of card.querySelectorAll('.actions a')) {
+      link.setAttribute('aria-disabled', 'true');
+      link.tabIndex = -1;
+      link.addEventListener('click', event => event.preventDefault());
+      link.addEventListener('auxclick', event => event.preventDefault());
+    }
+    const play = card.querySelector('.play span');
+    play.dataset.text = 'draftPlay';
+    play.textContent = messages[language].draftPlay;
+  }
+}
+document.querySelector('.new-ports-help').hidden =
+  !games.querySelector('article:not([hidden]) .release-note');
 const views = document.querySelectorAll('.switch button');
 views.forEach((button, index) => {
   button.onclick = () => {
@@ -21,6 +42,8 @@ for (const dialog of document.querySelectorAll('dialog')) {
 const gallery = document.querySelector('#gallery');
 const image = gallery.querySelector('img');
 let slides, current;
+const previousSlide = document.querySelector('#prev');
+const nextSlide = document.querySelector('#next');
 function show(index) {
   current = (index + slides.length) % slides.length;
   const name = slides[current];
@@ -32,6 +55,7 @@ for (const button of document.querySelectorAll('.preview')) {
   button.onclick = () => {
     slides = button.dataset.gallery.split(',');
     document.querySelector('#game-title').textContent = button.closest('article').querySelector('h3').textContent;
+    previousSlide.hidden = nextSlide.hidden = slides.length === 1;
     show(0);
     gallery.showModal();
   };

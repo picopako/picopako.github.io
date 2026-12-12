@@ -180,3 +180,8 @@ dialog b { color: var(--blue) }
     to { translate: 0 0.9%; filter: brightness(1.07) }
   }
 }
+
+article[hidden], .controls button[hidden] { display: none; }
+.draft-notice { color: #ffd48a; border: 1px solid #805a29; border-radius: 12px; padding: 12px 15px; margin: 0 0 18px; }
+.release-note { width: fit-content; color: #becdf1; border: 1px solid #3b5076; border-radius: 12px; padding: 3px 8px; font-size: 12px; margin: -6px 0 12px; }
+.actions a[aria-disabled=true] { opacity: .58; cursor: not-allowed; }
