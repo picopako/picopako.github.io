@@ -22,3 +22,5 @@ Pages entries below were verified. Previews are from a normal browser or simulat
 | Stillwater Aquarium | [Pages](https://picopako.github.io/stillwater-aquarium/) | [GitHub](https://github.com/picopako/stillwater-aquarium) | [Candela683](https://github.com/Candela683/stillwater-aquarium) |
 
 No build step: serve this directory with `python3 -m http.server`. The live hub uses GitHub Pages from the root of `main`. The headset hero is AI-generated concept art inspired by the [PICO product page](https://www.picoxr.com/cn/products/pico-space-pro). This is an independent community project.
+
+Development and headset testing: [PICO Space Pro gesture and gaze input acceptance](docs/pico-input.md#english).
