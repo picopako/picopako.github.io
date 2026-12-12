@@ -35,6 +35,11 @@ nav { height: 70px; gap: 32px; font-size: 15px; font-weight: 500 }
 .brand { margin-right: auto; font: italic 800 25px/1 Arial,sans-serif; letter-spacing: -1px }
 .github { border: 1px solid var(--line); border-radius: 24px; padding: 8px 16px; background: #ffffff09 }
 .github svg:last-child { width: 15px; height: 15px; color: var(--muted) }
+.language:not([hidden]) { display: inline-flex; gap: 8px; align-items: center; position: relative; min-height: 44px }
+.language svg:last-of-type { width: 15px; height: 15px }
+.language:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 5px }
+.language select { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; font-size: 16px }
+.language:hover { color: var(--blue) }
 .hero { position: relative; background: #010513; isolation: isolate; overflow: hidden }
 .hero > img {
   position: absolute;
@@ -54,17 +59,20 @@ nav { height: 70px; gap: 32px; font-size: 15px; font-weight: 500 }
 }
 .hero .wrap { height: clamp(300px, 32vw, 500px); display: flex; flex-direction: column; justify-content: center }
 h1 { font: 750 clamp(42px, 4.55vw, 72px)/1.12 Arial,sans-serif; letter-spacing: -.05em }
-h1 span {
+h1 span:last-child {
   display: block;
   width: fit-content;
   margin: .13em 0 .31em -.03em;
-  font: 800 1.05em/1.22 "PingFang SC", "Microsoft YaHei", sans-serif;
-  letter-spacing: .035em;
+  font-weight: 800; font-size: 1.05em; line-height: 1.22;
+  letter-spacing: -.025em;
   background: linear-gradient(105deg, #7ce9ff, #72a6ff 48%, #b194ff 92%);
   color: transparent;
   background-clip: text;
 }
-.hero p { font-size: clamp(15px, 1.22vw, 18px); color: #c0cae0 }
+h1:lang(zh) span:last-child { letter-spacing: .035em }
+h1:lang(ja) span:last-child { font-size: .82em }
+html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere }
+.hero p { max-width: min(38vw, 455px); text-wrap: balance; font-size: clamp(15px, 1.22vw, 18px); color: #c0cae0 }
 .library { padding: 26px 0 68px }
 .toolbar { margin-bottom: 22px }
 h2 { display: flex; align-items: center; gap: 12px; line-height: 1.3; font-size: 26px }
@@ -91,17 +99,18 @@ article {
 .details { padding: 22px 26px 25px; display: flex; flex-direction: column; flex: 1 }
 h3 { font-size: clamp(22px, 1.86vw, 27px); line-height: 1.4 }
 .details p, dialog p { color: var(--muted); line-height: 1.8; margin: 9px 0 22px }
-.actions { margin-top: auto }
+.actions { margin-top: auto; gap: 10px; flex-wrap: wrap }
 .play { font-weight: 600; background: linear-gradient(110deg, #347af4, #6356eb); padding: 12px 25px; border-radius: 99px; box-shadow: inset 0 1px #ffffff40 }
 .play svg { width: 17px }
 .source { font-size: 14px; color: #bdc6dc; min-height: 44px }
 .rows { grid-template-columns: 1fr }
 .rows article { flex-direction: row }
 .rows .preview { width: 40%; aspect-ratio: auto; min-height: 210px }
-footer { font-size: 14px; color: #909bb6; border-top: 1px solid var(--line); padding: 24px 0 34px }
+footer { gap: 14px; font-size: 14px; color: #909bb6; border-top: 1px solid var(--line); padding: 24px 0 34px }
 dialog { width: min(92%,540px); max-width: none; max-height: 90dvh; border-radius: 22px; border: 1px solid #ffffff29; padding: 30px; background: var(--panel); color: inherit }
 dialog::backdrop { background: #010412dd; backdrop-filter: blur(10px) }
 body:has(dialog[open]) { overflow: hidden }
+#guide h2 { margin-right: 44px }
 dialog h3 { font-size: 19px; margin-top: 22px }
 dialog p { font-size: 15px; margin: 12px 0 0 }
 dialog b { color: var(--blue) }
@@ -110,7 +119,8 @@ dialog b { color: var(--blue) }
 #gallery { padding: 0; width: min(92vw, 130vh, 1400px) }
 #gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: pan-y pinch-zoom }
 .controls { padding: 10px 16px 10px 24px }
-.controls strong { margin-right: auto }
+.controls span, .controls button { flex-shrink: 0 }
+.controls strong { margin-right: auto; line-height: 1.25 }
 .controls span { font: 14px/1 monospace; color: var(--muted) }
 #next svg { transform: rotate(180deg) }
 @media (hover:hover) {
@@ -121,23 +131,24 @@ dialog b { color: var(--blue) }
 }
 @media (max-width: 1000px) {
   .wrap { width: 90% }
-  .hero p { max-width: 40vw; text-wrap: balance }
   .hero > img { min-width: 900px }
   .games { gap: 18px }
   .details { padding: 18px }
   .details p { font-size: 15px }
 }
 @media (max-width: 760px) {
-  nav { height: 60px; gap: 16px; font-size: 14px }
+  nav { height: 60px; gap: 12px; font-size: 14px }
+  .language:not([hidden]) { gap: 5px }
+  #instructions { min-width: 32px; min-height: 44px }
   .brand { font-size: 21px; gap: 6px }
   .brand img { width: 32px }
   .github { border: 0; padding: 10px 4px; background: none }
-  .github span, .github svg:last-child { display: none }
+  .github span, .github svg:last-child, #instructions span { display: none }
   .hero .wrap { height: auto; padding-top: min(55vw, 300px); text-align: center; align-items: center }
   .hero > img { width: min(180%,980px); min-width: 0; top: 0; left: 50%; transform: translateX(-68%); mask-image: linear-gradient(black 80%, transparent) }
   .hero::after { background: linear-gradient(var(--bg), transparent 10% 70%, var(--bg)) }
   h1 { font-size: clamp(32px, 7.8vw, 42px) }
-  h1 span { margin: 4px auto 10px; font-size: .96em }
+  h1 span:last-child { margin: 4px auto 10px; font-size: .96em }
   .hero p { max-width: 100%; font-size: 14px }
   .library { padding: 34px 0 }
   .toolbar { margin-bottom: 16px }
@@ -151,6 +162,12 @@ dialog b { color: var(--blue) }
   .controls { padding: 5px 6px 5px 12px; font-size: 13px }
   .controls button { width: 36px }
   footer { font-size: 12px; flex-wrap: wrap; gap: 8px }
+}
+@media (max-width: 400px) {
+  .language svg:last-of-type { display: none }
+  nav { gap: 7px }
+  .brand { font-size: 19px }
+  .play { padding-inline: 15px }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important }

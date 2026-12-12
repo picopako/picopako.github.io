@@ -20,20 +20,12 @@ for (const dialog of document.querySelectorAll('dialog')) {
 
 const gallery = document.querySelector('#gallery');
 const image = gallery.querySelector('img');
-const captions = {
-  castle: '沿铁轨驶向霍格沃茨城堡',
-  hall: '飞入悬着蜡烛的学院大礼堂',
-  dragon: '火龙从林间轨道上空掠过',
-  rally: '六辆卡丁车从糖果城堡旁发车',
-  rainbow: '红色卡丁车穿过彩虹拱门',
-  drift: '驶向甜甜圈环绕的弯道'
-};
 let slides, current;
 function show(index) {
   current = (index + slides.length) % slides.length;
   const name = slides[current];
   image.src = 'assets/' + name + '.webp';
-  image.alt = captions[name];
+  image.alt = messages[language][name];
   gallery.querySelector('span').textContent = (current + 1) + ' / ' + slides.length;
 }
 for (const button of document.querySelectorAll('.preview')) {
