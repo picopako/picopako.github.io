@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060914">
+  <title>PicoPako · PICO Space Pro 全空间游戏厅</title>
+  <meta name="description" content="戴上 PICO Space Pro，在浏览器里坐上霍格沃茨魔法过山车，或握拳驾驶赛车参加糖果拉力赛。电脑浏览器也能玩。">
+  <meta property="og:image" content="https://picopako.github.io/assets/space-pro.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v15c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v15"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.07.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.1 6q.6 3.3-2.5 3.3c-1.7 0-3.3-3.3-4.6-3.3H9c-1.3 0-2.9 3.3-4.6 3.3q-3.1 0-2.5-3.3L3 10q1-5 5-5Z"/><path d="M6 10.7h4M8 8.7v4m7.2-1h.1m2.3-2.3h.1"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z" stroke="none"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="./"><img src="assets/mark.svg" width="40" height="36" alt="">PicoPako</a>
+      <button id="instructions"><svg><use href="#book"/></svg>游玩指南</button>
+      <a class="github" href="https://github.com/picopako/" target="_blank" rel="noopener" aria-label="GitHub 组织主页"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <img src="assets/space-pro.webp" alt="PICO Space Pro 头显概念图，镜面映出城堡与糖果赛道" fetchpriority="high">
+      <div class="wrap">
+        <h1 lang="en">PICO Space Pro<span lang="zh-CN">全空间游戏厅</span></h1>
+        <p>PICO 头显和电脑都能玩，无需安装。</p>
+      </div>
+    </div>
+    <section class="wrap library" aria-labelledby="heading">
+      <div class="toolbar">
+        <h2 id="heading"><svg><use href="#pad"/></svg>全部游戏</h2>
+        <div class="switch" role="group" aria-label="显示方式">
+          <button aria-label="网格视图" title="网格视图" aria-pressed="true"><svg><use href="#grid"/></svg></button>
+          <button aria-label="列表视图" title="列表视图" aria-pressed="false"><svg><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div class="games">
+        <article>
+          <button class="preview" aria-label="查看霍格沃茨魔法过山车截图" data-gallery="castle,hall,dragon">
+            <img src="assets/castle.webp" alt="沿铁轨驶向霍格沃茨城堡" width="1440" height="810">
+            <span class="tag">奇幻冒险</span><span class="expand"><svg><use href="#expand"/></svg></span>
+          </button>
+          <div class="details">
+            <h3>霍格沃茨魔法过山车</h3>
+            <p>坐上魔法列车，穿越禁林、掠过黑湖，沿着高架轨道冲进城堡。全程约 20 分钟，42 个场景任选一站出发。</p>
+            <div class="actions">
+              <a class="play" href="https://picopako.github.io/hogwarts/"><svg><use href="#play"/></svg>开始游戏</a>
+              <a class="source" href="https://github.com/picopako/hogwarts" target="_blank" rel="noopener"><svg><use href="#github"/></svg>项目源码</a>
+            </div>
+          </div>
+        </article>
+        <article>
+          <button class="preview" aria-label="查看糖果拉力赛截图" data-gallery="rally,rainbow,drift">
+            <img src="assets/rally.webp" alt="卡丁车在糖果赛道上追逐" width="1440" height="810">
+            <span class="tag">赛车竞速</span><span class="expand"><svg><use href="#expand"/></svg></span>
+          </button>
+          <div class="details">
+            <h3>糖果拉力赛</h3>
+            <p>双手握拳，像转方向盘一样驾驶卡丁车。穿过彩虹拱门，在甜甜圈弯道漂移加速，抢先冲过终点。</p>
+            <div class="actions">
+              <a class="play" href="https://picopako.github.io/bonbon-rally/"><svg><use href="#play"/></svg>开始游戏</a>
+              <a class="source" href="https://github.com/picopako/bonbon-rally/tree/pico-fullspace" target="_blank" rel="noopener"><svg><use href="#github"/></svg>项目源码</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">PicoPako <span>玩家社区项目，与 PICO 官方无隶属关系</span></footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="guide-title">游玩指南</h2>
+    <p>在 PICO Space Pro 的浏览器里打开本页，坐稳并面向前方。选择游戏后，按提示允许进入全空间，即可转头环顾游戏世界。</p>
+    <h3>霍格沃茨魔法过山车</h3>
+    <p>点「开始旅程」或自己选一站。低头看向控制台，用白点对准按钮后捏合，可以暂停、调速或切换场景。</p>
+    <p><b>电脑</b>　拖动鼠标环视，空格暂停，左右键快退或快进。</p>
+    <h3>糖果拉力赛</h3>
+    <p>点「开始比赛」并允许手部追踪。双拳在胸前平举半秒起步，转动双拳控制方向，松开任意一只手刹车。</p>
+    <p><b>电脑</b>　方向键驾驶，空格漂移。也可以用屏幕按钮操作。</p>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="game-title">
+    <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <img alt="">
+    <div class="controls"><strong id="game-title"></strong>
+      <button id="prev" aria-label="上一张"><svg><use href="#back"/></svg></button>
+      <span aria-live="polite"></span>
+      <button id="next" aria-label="下一张"><svg><use href="#back"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

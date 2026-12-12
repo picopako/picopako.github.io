@@ -1,0 +1,165 @@
+:root {
+  color-scheme: dark;
+  --bg: #060914;
+  --panel: #101524;
+  --line: #ffffff1a;
+  --muted: #adb6cd;
+  --blue: #83cfff;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #f6f8ff;
+  background: var(--bg);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+a, button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: color .2s, background-color .2s, box-shadow .2s, transform .2s;
+}
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round }
+.symbols { position: absolute; width: 0; height: 0 }
+.wrap { width: min(84%, 1180px); margin-inline: auto }
+nav, .toolbar, .actions, .controls, footer { display: flex; align-items: center; justify-content: space-between }
+header { background: #040713; border-bottom: 1px solid #ffffff0d }
+nav { height: 70px; gap: 32px; font-size: 15px; font-weight: 500 }
+.brand { margin-right: auto; font: italic 800 25px/1 Arial,sans-serif; letter-spacing: -1px }
+.github { border: 1px solid var(--line); border-radius: 24px; padding: 8px 16px; background: #ffffff09 }
+.github svg:last-child { width: 15px; height: 15px; color: var(--muted) }
+.hero { position: relative; background: #010513; isolation: isolate; overflow: hidden }
+.hero > img {
+  position: absolute;
+  width: min(100%, 1570px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+  mask-image: linear-gradient(to right, transparent, black 13% 94%, transparent);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--bg), transparent 13% 87%, var(--bg));
+}
+.hero .wrap { height: clamp(300px, 32vw, 500px); display: flex; flex-direction: column; justify-content: center }
+h1 { font: 750 clamp(42px, 4.55vw, 72px)/1.12 Arial,sans-serif; letter-spacing: -.05em }
+h1 span {
+  display: block;
+  width: fit-content;
+  margin: .13em 0 .31em -.03em;
+  font: 800 1.05em/1.22 "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .035em;
+  background: linear-gradient(105deg, #7ce9ff, #72a6ff 48%, #b194ff 92%);
+  color: transparent;
+  background-clip: text;
+}
+.hero p { font-size: clamp(15px, 1.22vw, 18px); color: #c0cae0 }
+.library { padding: 26px 0 68px }
+.toolbar { margin-bottom: 22px }
+h2 { display: flex; align-items: center; gap: 12px; line-height: 1.3; font-size: 26px }
+h2 svg { color: var(--blue); width: 31px; height: 31px }
+.switch { display: flex; padding: 3px; border: 1px solid var(--line); background: #0c101d; border-radius: 13px }
+.switch button { width: 45px; height: 35px; color: #909bb6; border-radius: 9px }
+.switch button[aria-pressed=true] { color: white; background: #283149; box-shadow: inset 0 1px 0 #ffffff14 }
+.games { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px }
+article {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color .25s, box-shadow .25s;
+}
+.preview { position: relative; width: 100%; aspect-ratio: 1.9; overflow: hidden; cursor: zoom-in; background: #090e1b }
+.preview:focus-visible { outline-offset: -5px }
+.preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s }
+.tag, .expand, .close { position: absolute; background: #04091ec4; backdrop-filter: blur(12px); border: 1px solid #ffffff38; border-radius: 32px }
+.tag { top: 16px; left: 16px; font-size: 13px; padding: 4px 13px; font-weight: 500 }
+.expand { bottom: 14px; right: 14px; width: 38px; height: 38px; display: grid; place-items: center }
+.details { padding: 22px 26px 25px; display: flex; flex-direction: column; flex: 1 }
+h3 { font-size: clamp(22px, 1.86vw, 27px); line-height: 1.4 }
+.details p, dialog p { color: var(--muted); line-height: 1.8; margin: 9px 0 22px }
+.actions { margin-top: auto }
+.play { font-weight: 600; background: linear-gradient(110deg, #347af4, #6356eb); padding: 12px 25px; border-radius: 99px; box-shadow: inset 0 1px #ffffff40 }
+.play svg { width: 17px }
+.source { font-size: 14px; color: #bdc6dc; min-height: 44px }
+.rows { grid-template-columns: 1fr }
+.rows article { flex-direction: row }
+.rows .preview { width: 40%; aspect-ratio: auto; min-height: 210px }
+footer { font-size: 14px; color: #909bb6; border-top: 1px solid var(--line); padding: 24px 0 34px }
+dialog { width: min(92%,540px); max-width: none; max-height: 90dvh; border-radius: 22px; border: 1px solid #ffffff29; padding: 30px; background: var(--panel); color: inherit }
+dialog::backdrop { background: #010412dd; backdrop-filter: blur(10px) }
+body:has(dialog[open]) { overflow: hidden }
+dialog h3 { font-size: 19px; margin-top: 22px }
+dialog p { font-size: 15px; margin: 12px 0 0 }
+dialog b { color: var(--blue) }
+.close, .controls button { width: 44px; height: 44px }
+.close { top: 16px; right: 16px }
+#gallery { padding: 0; width: min(92vw, 130vh, 1400px) }
+#gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: pan-y pinch-zoom }
+.controls { padding: 10px 16px 10px 24px }
+.controls strong { margin-right: auto }
+.controls span { font: 14px/1 monospace; color: var(--muted) }
+#next svg { transform: rotate(180deg) }
+@media (hover:hover) {
+  a:not(.play):hover, button:not(.preview):hover { color: var(--blue) }
+  .preview:hover img { transform: scale(1.045) }
+  article:hover { border-color: #87afff66; box-shadow: 0 7px 40px #395ed322 }
+  .play:hover { transform: translateY(-2px); box-shadow: 0 4px 24px #536dff66 }
+}
+@media (max-width: 1000px) {
+  .wrap { width: 90% }
+  .hero p { max-width: 40vw; text-wrap: balance }
+  .hero > img { min-width: 900px }
+  .games { gap: 18px }
+  .details { padding: 18px }
+  .details p { font-size: 15px }
+}
+@media (max-width: 760px) {
+  nav { height: 60px; gap: 16px; font-size: 14px }
+  .brand { font-size: 21px; gap: 6px }
+  .brand img { width: 32px }
+  .github { border: 0; padding: 10px 4px; background: none }
+  .github span, .github svg:last-child { display: none }
+  .hero .wrap { height: auto; padding-top: min(55vw, 300px); text-align: center; align-items: center }
+  .hero > img { width: min(180%,980px); min-width: 0; top: 0; left: 50%; transform: translateX(-68%); mask-image: linear-gradient(black 80%, transparent) }
+  .hero::after { background: linear-gradient(var(--bg), transparent 10% 70%, var(--bg)) }
+  h1 { font-size: clamp(32px, 7.8vw, 42px) }
+  h1 span { margin: 4px auto 10px; font-size: .96em }
+  .hero p { max-width: 100%; font-size: 14px }
+  .library { padding: 34px 0 }
+  .toolbar { margin-bottom: 16px }
+  h2 { font-size: 22px; gap: 9px }
+  h2 svg { width: 27px }
+  .games { grid-template-columns: 1fr; gap: 22px }
+  .switch { display: none }
+  .rows article { flex-direction: column }
+  .rows .preview { width: 100%; aspect-ratio: 1.9; min-height: 0 }
+  .play { padding: 10px 21px }
+  .controls { padding: 5px 6px 5px 12px; font-size: 13px }
+  .controls button { width: 36px }
+  footer { font-size: 12px; flex-wrap: wrap; gap: 8px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+  .preview:hover img, .play:hover { transform: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero > img { animation: hover-headset 7s ease-in-out infinite alternate }
+  @keyframes hover-headset {
+    from { translate: 0 -0.9%; filter: brightness(.98) }
+    to { translate: 0 0.9%; filter: brightness(1.07) }
+  }
+}
