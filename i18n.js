@@ -181,7 +181,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "水族观赏",
     "stillwater-aquariumDesc": "放慢脚步，看鱼群穿过水草。轻点鱼缸让鱼群散开，水面泛起涟漪。",
     "stillwater-aquarium": "水草、石块和鱼群构成的鱼缸景观",
-    "stillwater-aquariumShots": "查看截图：静水鱼缸"
+    "stillwater-aquariumShots": "查看截图：静水鱼缸",
+    "citadel-downhillName": "城堡速降 · Bellows XR",
+    "citadel-downhillGenre": "山地自行车",
+    "citadel-downhillDesc": "沿 Bellows 赛道冲下山坡，穿过石拱。全空间捏合踩踏、倾斜双手转向；首版包含一条 410 米原版赛道。",
+    "citadel-downhill": "石拱和松林之间的山地车下坡赛道",
+    "citadel-downhillShots": "查看截图：城堡速降"
   },
   "zh-TW": {
     "draftNotice": "版本預覽：標為「待上線」的作品尚無公開頁面。",
@@ -213,7 +218,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "水族觀賞",
     "stillwater-aquariumDesc": "放慢腳步，看魚群穿過水草。輕點魚缸讓魚群散開，水面泛起漣漪。",
     "stillwater-aquarium": "水草、石塊與魚群構成的魚缸景觀",
-    "stillwater-aquariumShots": "查看截圖：靜水魚缸"
+    "stillwater-aquariumShots": "查看截圖：靜水魚缸",
+    "citadel-downhillName": "城堡速降 · Bellows XR",
+    "citadel-downhillGenre": "登山單車",
+    "citadel-downhillDesc": "沿 Bellows 賽道衝下山坡，穿過石拱。全空間用捏合踩踏、傾斜雙手轉向；首版包含一條 410 公尺原版賽道。",
+    "citadel-downhill": "石拱和松林之間的登山單車下坡賽道",
+    "citadel-downhillShots": "查看截圖：城堡速降"
   },
   "en": {
     "draftNotice": "Release preview: projects marked pending do not have public pages yet.",
@@ -245,7 +255,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "Aquarium",
     "stillwater-aquariumDesc": "Watch fish swim through aquatic plants. Tap the tank to scatter the school and send ripples across the water.",
     "stillwater-aquarium": "An aquarium with fish, stones and aquatic plants",
-    "stillwater-aquariumShots": "View screenshot: Stillwater Aquarium"
+    "stillwater-aquariumShots": "View screenshot: Stillwater Aquarium",
+    "citadel-downhillName": "Citadel Downhill · Bellows XR",
+    "citadel-downhillGenre": "Downhill biking",
+    "citadel-downhillDesc": "Ride through stone arches on the Bellows trail. In Full Space, pinch to pedal and tilt both hands to steer. This edition includes one original 410 m trail.",
+    "citadel-downhill": "A downhill bike trail among stone arches and pines",
+    "citadel-downhillShots": "View screenshot: Citadel Downhill"
   },
   "fr": {
     "draftNotice": "Aperçu de publication : les projets signalés ne sont pas encore en ligne.",
@@ -277,7 +292,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "Aquarium",
     "stillwater-aquariumDesc": "Observez les poissons entre les plantes aquatiques. Touchez la vitre pour disperser le banc et faire onduler l’eau.",
     "stillwater-aquarium": "Un aquarium avec poissons, pierres et plantes aquatiques",
-    "stillwater-aquariumShots": "Voir la capture : Stillwater Aquarium"
+    "stillwater-aquariumShots": "Voir la capture : Stillwater Aquarium",
+    "citadel-downhillName": "Citadel Downhill · Bellows XR",
+    "citadel-downhillGenre": "VTT de descente",
+    "citadel-downhillDesc": "Dévalez Bellows sous les arches de pierre. En plein espace, pincez pour pédaler et inclinez les deux mains pour tourner. Cette édition inclut une piste originale de 410 m.",
+    "citadel-downhill": "Une piste de VTT entre arches de pierre et pins",
+    "citadel-downhillShots": "Voir la capture : Citadel Downhill"
   },
   "ja": {
     "draftNotice": "公開前のプレビューです。「公開待ち」の作品はまだ公開されていません。",
@@ -309,7 +329,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "アクアリウム",
     "stillwater-aquariumDesc": "水草の間を泳ぐ魚をゆっくり観察。水槽に触れると魚が散り、水面に波紋が広がります。",
     "stillwater-aquarium": "魚や石、水草が見える水槽",
-    "stillwater-aquariumShots": "スクリーンショットを見る：Stillwater Aquarium"
+    "stillwater-aquariumShots": "スクリーンショットを見る：Stillwater Aquarium",
+    "citadel-downhillName": "Citadel Downhill · Bellows XR",
+    "citadel-downhillGenre": "ダウンヒル MTB",
+    "citadel-downhillDesc": "石のアーチを抜けて Bellows の坂を下ろう。フルスペースではピンチでペダルをこぎ、両手を傾けて旋回。原作の 410 m コースを1本収録。",
+    "citadel-downhill": "石のアーチと松林に囲まれた下りコース",
+    "citadel-downhillShots": "スクリーンショットを見る：Citadel Downhill"
   },
   "de": {
     "draftNotice": "Veröffentlichungsvorschau: Markierte Projekte haben noch keine öffentliche Seite.",
@@ -341,7 +366,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "Aquarium",
     "stillwater-aquariumDesc": "Sieh den Fischen zwischen Wasserpflanzen zu. Tippe das Becken an, um den Schwarm aufzuscheuchen und Wellen auszulösen.",
     "stillwater-aquarium": "Aquarium mit Fischen, Steinen und Wasserpflanzen",
-    "stillwater-aquariumShots": "Bild ansehen: Stillwater Aquarium"
+    "stillwater-aquariumShots": "Bild ansehen: Stillwater Aquarium",
+    "citadel-downhillName": "Citadel Downhill · Bellows XR",
+    "citadel-downhillGenre": "Downhill-Mountainbike",
+    "citadel-downhillDesc": "Fahre auf der Bellows-Strecke durch Steinbögen. Im Vollraum trittst du per Pinch und lenkst durch Neigen beider Hände. Enthält eine 410 m lange Originalstrecke.",
+    "citadel-downhill": "Eine Abfahrtsstrecke zwischen Steinbögen und Kiefern",
+    "citadel-downhillShots": "Bild ansehen: Citadel Downhill"
   },
   "es": {
     "draftNotice": "Vista previa: los proyectos marcados como pendientes aún no tienen página pública.",
@@ -373,7 +403,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "Acuario",
     "stillwater-aquariumDesc": "Mira a los peces nadar entre plantas acuáticas. Toca el acuario para dispersar el banco y crear ondas en el agua.",
     "stillwater-aquarium": "Acuario con peces, rocas y plantas acuáticas",
-    "stillwater-aquariumShots": "Ver captura: Stillwater Aquarium"
+    "stillwater-aquariumShots": "Ver captura: Stillwater Aquarium",
+    "citadel-downhillName": "Citadel Downhill · Bellows XR",
+    "citadel-downhillGenre": "Ciclismo de descenso",
+    "citadel-downhillDesc": "Baja por Bellows entre arcos de piedra. En espacio completo, pellizca para pedalear e inclina ambas manos para girar. Incluye una pista original de 410 m.",
+    "citadel-downhill": "Una pista de descenso entre arcos de piedra y pinos",
+    "citadel-downhillShots": "Ver captura: Citadel Downhill"
   },
   "ko": {
     "draftNotice": "출시 미리보기입니다. 출시 대기 표시가 있는 작품은 아직 공개되지 않았습니다.",
@@ -405,7 +440,12 @@ const portMessages = {
     "stillwater-aquariumGenre": "수족관",
     "stillwater-aquariumDesc": "수초 사이를 헤엄치는 물고기를 관찰하세요. 수조를 터치하면 물고기가 흩어지고 물결이 퍼집니다.",
     "stillwater-aquarium": "물고기, 돌, 수초가 있는 수족관",
-    "stillwater-aquariumShots": "스크린샷 보기: Stillwater Aquarium"
+    "stillwater-aquariumShots": "스크린샷 보기: Stillwater Aquarium",
+    "citadel-downhillName": "Citadel Downhill · Bellows XR",
+    "citadel-downhillGenre": "다운힐 자전거",
+    "citadel-downhillDesc": "돌 아치를 지나 Bellows 코스를 달리세요. 전체 공간에서 손가락을 모아 페달을 밟고 두 손을 기울여 조향합니다. 원작의 410m 코스 하나를 담았습니다.",
+    "citadel-downhill": "돌 아치와 소나무 사이의 다운힐 코스",
+    "citadel-downhillShots": "스크린샷 보기: Citadel Downhill"
   }
 };
 for (const locale of Object.keys(portMessages)) Object.assign(messages[locale], portMessages[locale]);

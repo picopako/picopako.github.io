@@ -26,5 +26,6 @@
 | 像素叠层驾驶 | [Pages](https://picopako.github.io/sprite-stack-drive/) | [GitHub](https://github.com/picopako/sprite-stack-drive) | [Daniel White](https://github.com/danielwh2/sprite-stacking) |
 | 键帽信使 XR | [Pages](https://picopako.github.io/keycap-courier-xr/) | [GitHub](https://github.com/picopako/keycap-courier-xr) | [Kevin Ngo](https://github.com/kevintngo/keyboard-skies) |
 | 静水鱼缸 | [Pages](https://picopako.github.io/stillwater-aquarium/) | [GitHub](https://github.com/picopako/stillwater-aquarium) | [Candela683](https://github.com/Candela683/stillwater-aquarium) |
+| 城堡速降 · Bellows XR | [Pages](https://picopako.github.io/citadel-downhill/) | [GitHub](https://github.com/picopako/citadel-downhill) | [Dara Adedeji](https://github.com/SunkenInTime/citadel-downhill) |
 
 开发与真机测试：[PICO Space Pro 手势与注视输入验收](docs/pico-input.md)。
