@@ -186,7 +186,12 @@ const portMessages = {
     "citadel-downhillGenre": "山地自行车",
     "citadel-downhillDesc": "沿 Bellows 赛道冲下山坡，穿过石拱。全空间捏合踩踏、倾斜双手转向；首版包含一条 410 米原版赛道。",
     "citadel-downhill": "石拱和松林之间的山地车下坡赛道",
-    "citadel-downhillShots": "查看截图：城堡速降"
+    "citadel-downhillShots": "查看截图：城堡速降",
+    "taohuayuanName": "桃花源记 · PICO 版",
+    "taohuayuanGenre": "山水漫游",
+    "taohuayuanDesc": "沿溪见桃林，穿过岩隙，到桑竹田园。三处定点场景，可用掌心召出全空间控制面。",
+    "taohuayuan": "溪水与两岸桃林",
+    "taohuayuanShots": "查看截图：桃花源记"
   },
   "zh-TW": {
     "draftNotice": "版本預覽：標為「待上線」的作品尚無公開頁面。",
@@ -223,7 +228,12 @@ const portMessages = {
     "citadel-downhillGenre": "登山單車",
     "citadel-downhillDesc": "沿 Bellows 賽道衝下山坡，穿過石拱。全空間用捏合踩踏、傾斜雙手轉向；首版包含一條 410 公尺原版賽道。",
     "citadel-downhill": "石拱和松林之間的登山單車下坡賽道",
-    "citadel-downhillShots": "查看截圖：城堡速降"
+    "citadel-downhillShots": "查看截圖：城堡速降",
+    "taohuayuanName": "桃花源記 · PICO 版",
+    "taohuayuanGenre": "山水漫遊",
+    "taohuayuanDesc": "沿溪看桃林，穿過岩隙，到桑竹田園。三處定點場景，可用掌心叫出全空間控制面。",
+    "taohuayuan": "溪水與兩岸桃林",
+    "taohuayuanShots": "查看截圖：桃花源記"
   },
   "en": {
     "draftNotice": "Release preview: projects marked pending do not have public pages yet.",
@@ -260,7 +270,12 @@ const portMessages = {
     "citadel-downhillGenre": "Downhill biking",
     "citadel-downhillDesc": "Ride through stone arches on the Bellows trail. In Full Space, pinch to pedal and tilt both hands to steer. This edition includes one original 410 m trail.",
     "citadel-downhill": "A downhill bike trail among stone arches and pines",
-    "citadel-downhillShots": "View screenshot: Citadel Downhill"
+    "citadel-downhillShots": "View screenshot: Citadel Downhill",
+    "taohuayuanName": "Peach Blossom Spring · PICO",
+    "taohuayuanGenre": "Scenic tour",
+    "taohuayuanDesc": "Follow a stream through a peach grove, a rocky passage, and a farming village. Raise your palm to reveal the Full Space controls.",
+    "taohuayuan": "A stream with peach blossom trees on both banks",
+    "taohuayuanShots": "View screenshot: Peach Blossom Spring"
   },
   "fr": {
     "draftNotice": "Aperçu de publication : les projets signalés ne sont pas encore en ligne.",
@@ -297,7 +312,12 @@ const portMessages = {
     "citadel-downhillGenre": "VTT de descente",
     "citadel-downhillDesc": "Dévalez Bellows sous les arches de pierre. En plein espace, pincez pour pédaler et inclinez les deux mains pour tourner. Cette édition inclut une piste originale de 410 m.",
     "citadel-downhill": "Une piste de VTT entre arches de pierre et pins",
-    "citadel-downhillShots": "Voir la capture : Citadel Downhill"
+    "citadel-downhillShots": "Voir la capture : Citadel Downhill",
+    "taohuayuanName": "La Source aux fleurs de pêcher · PICO",
+    "taohuayuanGenre": "Promenade",
+    "taohuayuanDesc": "Suivez le ruisseau des pêchers jusqu’au village, en passant par une faille rocheuse. Levez la paume pour afficher les commandes en plein espace.",
+    "taohuayuan": "Un ruisseau bordé de pêchers en fleurs",
+    "taohuayuanShots": "Voir la capture : La Source aux fleurs de pêcher"
   },
   "ja": {
     "draftNotice": "公開前のプレビューです。「公開待ち」の作品はまだ公開されていません。",
@@ -334,7 +354,12 @@ const portMessages = {
     "citadel-downhillGenre": "ダウンヒル MTB",
     "citadel-downhillDesc": "石のアーチを抜けて Bellows の坂を下ろう。フルスペースではピンチでペダルをこぎ、両手を傾けて旋回。原作の 410 m コースを1本収録。",
     "citadel-downhill": "石のアーチと松林に囲まれた下りコース",
-    "citadel-downhillShots": "スクリーンショットを見る：Citadel Downhill"
+    "citadel-downhillShots": "スクリーンショットを見る：Citadel Downhill",
+    "taohuayuanName": "桃花源記 · PICO 版",
+    "taohuayuanGenre": "風景散策",
+    "taohuayuanDesc": "桃の花が咲く川辺から岩の小道を抜け、田園の村へ。手のひらを上げるとフルスペースの操作パネルが現れます。",
+    "taohuayuan": "両岸に桃の花が咲く小川",
+    "taohuayuanShots": "スクリーンショットを見る：桃花源記"
   },
   "de": {
     "draftNotice": "Veröffentlichungsvorschau: Markierte Projekte haben noch keine öffentliche Seite.",
@@ -371,7 +396,12 @@ const portMessages = {
     "citadel-downhillGenre": "Downhill-Mountainbike",
     "citadel-downhillDesc": "Fahre auf der Bellows-Strecke durch Steinbögen. Im Vollraum trittst du per Pinch und lenkst durch Neigen beider Hände. Enthält eine 410 m lange Originalstrecke.",
     "citadel-downhill": "Eine Abfahrtsstrecke zwischen Steinbögen und Kiefern",
-    "citadel-downhillShots": "Bild ansehen: Citadel Downhill"
+    "citadel-downhillShots": "Bild ansehen: Citadel Downhill",
+    "taohuayuanName": "Der Pfirsichblütenquell · PICO",
+    "taohuayuanGenre": "Landschaftstour",
+    "taohuayuanDesc": "Folge dem Bach am Pfirsichhain vorbei, durch einen Felsspalt und bis zum Dorf. Hebe die offene Hand für die Vollraum-Steuerung.",
+    "taohuayuan": "Ein Bach mit blühenden Pfirsichbäumen an beiden Ufern",
+    "taohuayuanShots": "Bild ansehen: Der Pfirsichblütenquell"
   },
   "es": {
     "draftNotice": "Vista previa: los proyectos marcados como pendientes aún no tienen página pública.",
@@ -408,7 +438,12 @@ const portMessages = {
     "citadel-downhillGenre": "Ciclismo de descenso",
     "citadel-downhillDesc": "Baja por Bellows entre arcos de piedra. En espacio completo, pellizca para pedalear e inclina ambas manos para girar. Incluye una pista original de 410 m.",
     "citadel-downhill": "Una pista de descenso entre arcos de piedra y pinos",
-    "citadel-downhillShots": "Ver captura: Citadel Downhill"
+    "citadel-downhillShots": "Ver captura: Citadel Downhill",
+    "taohuayuanName": "El manantial de las flores de melocotón · PICO",
+    "taohuayuanGenre": "Paseo",
+    "taohuayuanDesc": "Sigue el arroyo entre melocotoneros, cruza el paso rocoso y llega a la aldea. Levanta la palma para mostrar los controles de espacio completo.",
+    "taohuayuan": "Un arroyo entre melocotoneros en flor",
+    "taohuayuanShots": "Ver captura: El manantial de las flores de melocotón"
   },
   "ko": {
     "draftNotice": "출시 미리보기입니다. 출시 대기 표시가 있는 작품은 아직 공개되지 않았습니다.",
@@ -445,7 +480,12 @@ const portMessages = {
     "citadel-downhillGenre": "다운힐 자전거",
     "citadel-downhillDesc": "돌 아치를 지나 Bellows 코스를 달리세요. 전체 공간에서 손가락을 모아 페달을 밟고 두 손을 기울여 조향합니다. 원작의 410m 코스 하나를 담았습니다.",
     "citadel-downhill": "돌 아치와 소나무 사이의 다운힐 코스",
-    "citadel-downhillShots": "스크린샷 보기: Citadel Downhill"
+    "citadel-downhillShots": "스크린샷 보기: Citadel Downhill",
+    "taohuayuanName": "도화원기 · PICO",
+    "taohuayuanGenre": "풍경 산책",
+    "taohuayuanDesc": "복숭아꽃이 핀 시냇가에서 바위틈을 지나 농촌 마을에 닿습니다. 손바닥을 들어 전체 공간 조작판을 여세요.",
+    "taohuayuan": "양쪽 둑에 복숭아꽃이 핀 시냇가",
+    "taohuayuanShots": "스크린샷 보기: 도화원기"
   }
 };
 for (const locale of Object.keys(portMessages)) Object.assign(messages[locale], portMessages[locale]);
