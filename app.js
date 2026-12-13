@@ -61,19 +61,20 @@ for (const dialog of document.querySelectorAll('dialog')) {
 
 const gallery = document.querySelector('#gallery');
 const image = gallery.querySelector('img');
-let slides, current;
+let slides, current, galleryVersion;
 const previousSlide = document.querySelector('#prev');
 const nextSlide = document.querySelector('#next');
 function show(index) {
   current = (index + slides.length) % slides.length;
   const name = slides[current];
-  image.src = 'assets/' + name + '.webp';
+  image.src = 'assets/' + name + '.webp' + (galleryVersion ? '?v=' + encodeURIComponent(galleryVersion) : '');
   image.alt = messages[language][name];
   gallery.querySelector('span').textContent = (current + 1) + ' / ' + slides.length;
 }
 for (const button of document.querySelectorAll('.preview')) {
   button.onclick = () => {
     slides = button.dataset.gallery.split(',');
+    galleryVersion = button.dataset.galleryVersion;
     document.querySelector('#game-title').textContent = button.closest('article').querySelector('h3').textContent;
     previousSlide.hidden = nextSlide.hidden = slides.length === 1;
     show(0);
