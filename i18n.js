@@ -189,7 +189,7 @@ const portMessages = {
     "citadel-downhillShots": "查看截图：城堡速降",
     "taohuayuanName": "桃花源记 · PICO 版",
     "taohuayuanGenre": "山水漫游",
-    "taohuayuanDesc": "沿溪见桃林，穿过岩隙，到桑竹田园。三处定点场景，可用掌心召出全空间控制面。",
+    "taohuayuanDesc": "随渔舟穿过桃林，听李立宏朗读《桃花源记》。写实、动画、水墨、听雨四种画面，翻掌或注视桃花即可选段。",
     "taohuayuan": "溪水与两岸桃林",
     "taohuayuanShots": "查看截图：桃花源记"
   },
@@ -231,7 +231,7 @@ const portMessages = {
     "citadel-downhillShots": "查看截圖：城堡速降",
     "taohuayuanName": "桃花源記 · PICO 版",
     "taohuayuanGenre": "山水漫遊",
-    "taohuayuanDesc": "沿溪看桃林，穿過岩隙，到桑竹田園。三處定點場景，可用掌心叫出全空間控制面。",
+    "taohuayuanDesc": "隨漁舟穿過桃林，聽李立宏朗讀《桃花源記》。寫實、動畫、水墨、聽雨四種畫面，翻掌或注視桃花即可選段。",
     "taohuayuan": "溪水與兩岸桃林",
     "taohuayuanShots": "查看截圖：桃花源記"
   },
@@ -273,7 +273,7 @@ const portMessages = {
     "citadel-downhillShots": "View screenshot: Citadel Downhill",
     "taohuayuanName": "Peach Blossom Spring · PICO",
     "taohuayuanGenre": "Scenic tour",
-    "taohuayuanDesc": "Follow a stream through a peach grove, a rocky passage, and a farming village. Raise your palm to reveal the Full Space controls.",
+    "taohuayuanDesc": "Follow the fishing boat through the peach grove in four visual styles, with Chinese narration. Turn your palm up or look at the blossom to choose a chapter.",
     "taohuayuan": "A stream with peach blossom trees on both banks",
     "taohuayuanShots": "View screenshot: Peach Blossom Spring"
   },
@@ -315,7 +315,7 @@ const portMessages = {
     "citadel-downhillShots": "Voir la capture : Citadel Downhill",
     "taohuayuanName": "La Source aux fleurs de pêcher · PICO",
     "taohuayuanGenre": "Promenade",
-    "taohuayuanDesc": "Suivez le ruisseau des pêchers jusqu’au village, en passant par une faille rocheuse. Levez la paume pour afficher les commandes en plein espace.",
+    "taohuayuanDesc": "Suivez la barque sous les pêchers. Quatre styles visuels et une narration en chinois. Tournez la paume vers le ciel ou regardez la fleur pour choisir un chapitre.",
     "taohuayuan": "Un ruisseau bordé de pêchers en fleurs",
     "taohuayuanShots": "Voir la capture : La Source aux fleurs de pêcher"
   },
@@ -357,7 +357,7 @@ const portMessages = {
     "citadel-downhillShots": "スクリーンショットを見る：Citadel Downhill",
     "taohuayuanName": "桃花源記 · PICO 版",
     "taohuayuanGenre": "風景散策",
-    "taohuayuanDesc": "桃の花が咲く川辺から岩の小道を抜け、田園の村へ。手のひらを上げるとフルスペースの操作パネルが現れます。",
+    "taohuayuanDesc": "桃林を抜ける小舟を追い、4つの画風と中国語の朗読で『桃花源記』を楽しめます。手のひらを上に向けるか、桃の花を見つめて章を選べます。",
     "taohuayuan": "両岸に桃の花が咲く小川",
     "taohuayuanShots": "スクリーンショットを見る：桃花源記"
   },
@@ -399,7 +399,7 @@ const portMessages = {
     "citadel-downhillShots": "Bild ansehen: Citadel Downhill",
     "taohuayuanName": "Der Pfirsichblütenquell · PICO",
     "taohuayuanGenre": "Landschaftstour",
-    "taohuayuanDesc": "Folge dem Bach am Pfirsichhain vorbei, durch einen Felsspalt und bis zum Dorf. Hebe die offene Hand für die Vollraum-Steuerung.",
+    "taohuayuanDesc": "Folge dem Fischerboot durch den Pfirsichhain. Vier Bildstile und chinesische Lesung. Öffne die Kapitelauswahl mit der Handfläche nach oben oder einem Blick auf die Blüte.",
     "taohuayuan": "Ein Bach mit blühenden Pfirsichbäumen an beiden Ufern",
     "taohuayuanShots": "Bild ansehen: Der Pfirsichblütenquell"
   },
@@ -441,7 +441,7 @@ const portMessages = {
     "citadel-downhillShots": "Ver captura: Citadel Downhill",
     "taohuayuanName": "El manantial de las flores de melocotón · PICO",
     "taohuayuanGenre": "Paseo",
-    "taohuayuanDesc": "Sigue el arroyo entre melocotoneros, cruza el paso rocoso y llega a la aldea. Levanta la palma para mostrar los controles de espacio completo.",
+    "taohuayuanDesc": "Sigue la barca entre los melocotoneros en cuatro estilos visuales, con narración en chino. Gira la palma hacia arriba o mira la flor para elegir un capítulo.",
     "taohuayuan": "Un arroyo entre melocotoneros en flor",
     "taohuayuanShots": "Ver captura: El manantial de las flores de melocotón"
   },
@@ -483,7 +483,7 @@ const portMessages = {
     "citadel-downhillShots": "스크린샷 보기: Citadel Downhill",
     "taohuayuanName": "도화원기 · PICO",
     "taohuayuanGenre": "풍경 산책",
-    "taohuayuanDesc": "복숭아꽃이 핀 시냇가에서 바위틈을 지나 농촌 마을에 닿습니다. 손바닥을 들어 전체 공간 조작판을 여세요.",
+    "taohuayuanDesc": "복숭아꽃 사이로 어선을 따라가며 네 가지 화풍과 중국어 낭독을 즐겨 보세요. 손바닥을 위로 펼치거나 복숭아꽃을 바라보면 장을 고를 수 있습니다.",
     "taohuayuan": "양쪽 둑에 복숭아꽃이 핀 시냇가",
     "taohuayuanShots": "스크린샷 보기: 도화원기"
   }
