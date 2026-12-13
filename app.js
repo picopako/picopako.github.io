@@ -20,6 +20,26 @@ if (localPreview) {
 }
 document.querySelector('.new-ports-help').hidden =
   !games.querySelector('article:not([hidden]) .release-note');
+// No src in the enhanced markup: the parser cannot request offscreen captures.
+// Native lazy loading is a fallback for browsers without IntersectionObserver.
+const cardThumbnails = games.querySelectorAll('img[data-thumb]');
+if ('IntersectionObserver' in window) {
+  const inViewport = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio <= 0) continue;
+      const img = entry.target;
+      observer.unobserve(img);
+      img.src = img.dataset.thumb;
+    }
+  }, { rootMargin: '0px', threshold: [0, 0.001] });
+  for (const img of cardThumbnails) inViewport.observe(img);
+} else {
+  for (const img of cardThumbnails) {
+    img.loading = 'lazy';
+    img.src = img.dataset.thumb;
+  }
+}
+
 const views = document.querySelectorAll('.switch button');
 views.forEach((button, index) => {
   button.onclick = () => {

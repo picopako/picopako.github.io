@@ -105,6 +105,7 @@ h3 { font-size: clamp(22px, 1.86vw, 27px); line-height: 1.4 }
 .source { font-size: 14px; color: #bdc6dc; min-height: 44px }
 .rows { grid-template-columns: 1fr }
 .rows article { flex-direction: row }
+.preview img[data-thumb]:not([src]) { visibility: hidden }
 .rows .preview { width: 40%; aspect-ratio: auto; min-height: 210px }
 footer { gap: 14px; font-size: 14px; color: #909bb6; border-top: 1px solid var(--line); padding: 24px 0 34px }
 dialog { width: min(92%,540px); max-width: none; max-height: 90dvh; border-radius: 22px; border: 1px solid #ffffff29; padding: 30px; background: var(--panel); color: inherit }
