@@ -39,3 +39,5 @@
 - 发布时运行 `./deploy-pages.sh`。脚本用当前工作区的首页及锁定的九个项目生成临时站点，通过 Wrangler 上传到 Cloudflare Pages 的 picopako 项目。请先确认本机修改可以公开。
 - 凭据从环境变量 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 获取。也可在本地设置 `git config --local picopako.cloudflareHost <SSH别名>` 和 `git config --local picopako.cloudflareProfile <配置名>`，通过 SSH 读取远端 `~/.config/cloudflare/<配置名>-account.txt` 与 `<配置名>.txt`。请勿提交凭据。
 - GitHub Pages 是备用站。在 Actions 选择 **Publish GitHub Pages backup**，手动运行 main 分支即可发布到 [备用地址](https://picopako.github.io/)。推送代码不会触发该工作流。
+
+全空间优化、原版对照和真机测试见[性能说明](performance/README.md)。

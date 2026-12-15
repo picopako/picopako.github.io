@@ -32,6 +32,9 @@ while read -r project rev dir; do
   test -s "$dest/index.html"
   grep -q "href=\"./$project/\"" index.html
 done < projects.lock
+if [[ "${PICOPAKO_BASELINE:-0}" != 1 ]]; then
+  python3 performance/apply.py "$out"
+fi
 # The aquarium has a hard-coded back link to the old host.
 sed -i.bak 's|href="https://picopako.github.io/"|href="/"|g' "$out/stillwater-aquarium/index.html"
 rm "$out/stillwater-aquarium/index.html.bak"
