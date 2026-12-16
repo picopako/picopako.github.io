@@ -33,6 +33,7 @@ function frame(s,time,verify){
 }
 for(const fast of [false,true]){
   control.fast=fast;
+  control.detail=fast ? .28 : .85;
   for(const s of scenes)s.stream=fast?new Int32Array(s.capacity):null;
   for(const time of [0,.01,5,11,20,32,50,59,75,90,112.6,118,130,158,173,196,220,245,246]){
     control.yaw=Math.sin(time)*.4;

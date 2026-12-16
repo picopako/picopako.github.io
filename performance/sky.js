@@ -16,10 +16,10 @@
         frag=textureLod(cloudMap,uv,0.);
       else frag=vec4(grade(sky(normalize(d))),1.);
     }`)
-  function refreshSky(){
+  function refreshSky(cut){
     const m=world.vp.elements
     viewDir.set(m[3],m[7],m[11]).normalize()
-    if(Math.abs(world.time-skyTime)<.125 && viewDir.dot(cloudDir)>.997)return
+    if(!cut && Math.abs(world.time-skyTime)<.125 && viewDir.dot(cloudDir)>.997)return
     skyTime=world.time
     cloudDir.copy(viewDir)
     cloudVP.copy(world.vp)
@@ -31,4 +31,5 @@
     setup(sky)
     g.uniformMatrix4fv(sky.inv,false,inverse.copy(cloudVP).invert().elements)
     g.drawArrays(g.TRIANGLES,0,3)
+    return true
   }

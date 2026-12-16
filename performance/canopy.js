@@ -1,9 +1,10 @@
 // Pack only referenced LOD2 vertices. A single VAO lets ANGLE submit different
-// tree crowns, branches and petals together without duplicating their instances.
+// static scenery and foliage together without duplicating their instances.
 function packCanopy(gl,items,attribute){
   const ext=gl.getExtension('WEBGL_multi_draw')
   if(!ext)return
-  const parts=items.filter(o=>!o.morph&&[1,4,7,19].includes(o.kind)&&o.ranges[2].len)
+  const parts=items.filter(o=>!o.morph&&o.ranges[2].len&&
+    ([1,4,7,8,17,19].includes(o.kind)||o.kind===9&&o.ranges[2].len<150000))
   if(!parts.length || parts.length>gl.getParameter(gl.MAX_TEXTURE_SIZE))return
   const length=parts.reduce((sum,o)=>sum+o.ranges[2].len,0)
   const indices=new Uint32Array(length)

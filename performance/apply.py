@@ -199,11 +199,6 @@ drive.sub('    gl.drawArrays(gl.TRIANGLES,0,slot.count);', '''    if(slot.indexe
     else gl.drawArrays(gl.TRIANGLES,0,slot.count);''')
 drive.save()
 
-stereo = File('taohuayuan/stereo.mjs')
-stereo.sub("ui.level()==='light' ? .43 : .49", "ui.level()==='light' ? .49 : .61")
-stereo.save()
-
-
 
 tank = File('stillwater-aquarium/assets/aquascape-Cy4-u17r.js')
 tank.between('function _M(s,t,{size:e,width:n,depth:i,waterY:r,time:o,dt:a})', 'function xM({size:', '\n'+snippet('water.js')+'\n')
@@ -231,14 +226,21 @@ world.src += '\n'+snippet('canopy.js')+'\n'
 world.sub('  for(const o of items){','  const canopy=navigator.xr&&packCanopy(gl,items,attribute);\n  for(const o of items){')
 world.sub('  gl.bindVertexArray(null);\n}', '  gl.bindVertexArray(null);\n  return canopy;\n}')
 world.sub('    initGeometry(gl,this.items);','    this.canopy=initGeometry(gl,this.items);')
+world.sub('../fast.mjs?v=4','../fast.mjs?v=5')
+world.sub('./scene.js?v=4','./scene.js?v=5')
 world.save()
 device = File('taohuayuan/wuling/device.js')
 device.sub("g.shaderSource(shader,header+", """const preamble=text.includes('gl_DrawID')?header.replace('#version 300 es','#version 300 es\\n#extension GL_ANGLE_multi_draw : require'):header;
     g.shaderSource(shader,preamble+""")
+device.sub('target(g,w,h,depthOnly,hdr){','target(g,w,h,depthOnly,hdr,levels=1){')
+device.sub('g.TEXTURE_2D,1,internal,w,h','g.TEXTURE_2D,bind===g.COLOR_ATTACHMENT0?levels:1,internal,w,h')
+device.sub('../fast.mjs?v=4','../fast.mjs?v=5')
+device.sub('./world.js?v=4','./world.js?v=5')
 device.save()
 fast = File('taohuayuan/fast.mjs')
 fast.sub('  const animator=faceAnimator(world)', snippet('sky.js')+'\n'+snippet('petals.js')+'\n  const animator=faceAnimator(world)')
-fast.sub('    collect(xr)', '    refreshSky()\n    collect(xr)')
+fast.sub('  function collect(xr){', '  function collect(xr,cut){')
+fast.sub('    const cut=lastTick!==world.tick&&world.raw.cuts.has(world.tick)\n','')
 fast.sub('      setup(sky)\n      g.uniformMatrix4fv(sky.inv,false,world.vp.clone().invert().elements)', '''      setup(dome)
       bind(5,cloud.color,dome.cloudMap)
       g.uniformMatrix4fv(dome.projector,false,cloudVP.elements)
@@ -246,8 +248,9 @@ fast.sub('      setup(sky)\n      g.uniformMatrix4fv(sky.inv,false,world.vp.clon
 fast.sub("paint.indexOf('void main()'))+`", "paint.indexOf('void main()'))+`\n    uniform sampler2D cutouts;")
 fast.sub('''      if(leaf&&discardBloom(uv))discard;
       vec3 c=albedo;''','''      vec3 c=albedo;
+      vec2 gx=dFdx(uv),gy=dFdy(uv);
       if(leaf&&uv.x>=1.&&uv.y>=1.){
-        vec4 petal=textureLod(cutouts,(uv-1.)/3.,0.);
+        vec4 petal=textureGrad(cutouts,(uv-1.)/3.,gx*.24,gy*.24);
         if(petal.a<.5)discard;
         c*=mix(vec3(1.),petal.rgb*2.,.38);
       }''')
@@ -260,7 +263,7 @@ fast.sub('        .013*sin(q.yx', '        .013*(1.-smoothstep(.045,.155,footpri
 fast.sub('  const lit=program(g,vert,grade+paint.slice','  const litSource=grade+paint.slice')
 fast.sub('  `)\n  const sky=program', '  `\n  const lit=program(g,vert,litSource)\n'+snippet('crowns.js')+'\n  const sky=program')
 fast.sub('      groups=main.draws','      groups=main.draws\n      batchCanopy()')
-fast.sub('    setup(p,pass)\n    if(p===lit)', '''    if(p===lit&&tiles){
+fast.sub('    g.bindVertexArray(null)\n  }\n  const render=xr=>{', '''    if(p===lit&&tiles){
       setup(grove,pass)
       bind(6,mask.color,grove.cutouts)
       bind(7,metadata,grove.drawInfo)
@@ -268,9 +271,122 @@ fast.sub('    setup(p,pass)\n    if(p===lit)', '''    if(p===lit&&tiles){
       canopy.ext.multiDrawElementsInstancedWEBGL(g.TRIANGLES,sizes,0,g.UNSIGNED_INT,offsets,0,instances,0,tiles)
       world.batches-=tiles-1
     }
-    setup(p,pass)
-    if(p===lit)''')
+    g.bindVertexArray(null)
+  }
+  const render=xr=>{''')
 fast.sub('    for(const {o,count,first,range} of list){', '''    for(const {o,count,first,range,packed} of list){
       if(packed)continue''')
 fast.sub('    animator.dispose()', '    animator.dispose()\n    if(grove){g.deleteProgram(grove.id);g.deleteTexture(metadata)}')
+# Ordinary culls do not invalidate the projected reflection. Refresh both caches on cuts.
+fast.sub('    collect(xr)', '''    let cut=world.tick<lastTick
+    if(world.tick>lastTick){
+      for(const k of world.raw.cuts)if(lastTick<k&&k<=world.tick){cut=true;break}
+    }
+    const skyDrawn=refreshSky(cut)
+    collect(xr,cut)''')
+fast.sub('      reflectionDirty=true','''      reflectionDirty=!water||cut||world.time<then||world.time-then>.45||
+        front.dot(lastDirection)<.988||xr.turn!==xr.lastTurn||origin.distanceTo(world.eye)>.86''')
+fast.sub('    if(water&&(reflectionDirty||Math.abs(world.time-lastReflection)>.13)){',
+         '''    const age=Math.abs(world.time-lastReflection)
+    if(water&&(reflectionDirty||age>.13&&(!skyDrawn||age>.19))){''')
 fast.save()
+
+# A narration seek must never drive the viewpoint. Preserve the window's
+# preview button and use one clock through mode changes and tracking loss.
+(root/'taohuayuan/story.mjs').write_text(snippet('story.mjs')+'\n')
+main = File('taohuayuan/wuling/main.js')
+main.src = "import {createStory} from '../story.mjs';\n" + main.src
+main.between('async function soundAt(', 'const choices=', '''const story=createStory(audio,()=>{buttons();wake();last=0});
+''')
+main.between('async function play(){','function toggle()', '''function play(){
+  if(!engine)return;
+  if(preview||story.ended)seek(0);
+  story.play();
+}
+''')
+main.sub('audio.onseeked=()=>{dirty=true};','')
+main.sub('audio.onplay=audio.onpause=audio.onended=()=>{buttons();wake();last=0};','')
+main.sub('  audio.currentTime=clamp(Number(t)||0,0,247.999);', '  story.seek(t);')
+main.sub('  const t=audio.currentTime;', '  const t=story.tick(now);')
+main.sub('if(toc.open||prefs.open||e.altKey','if(tour?.active||e.repeat&&e.code==="Space"||toc.open||prefs.open||e.altKey')
+main.sub("document.addEventListener('visibilitychange',()=>{last=0;dirty=true});", """document.addEventListener('visibilitychange',()=>{
+  if(!tour?.active)document.hidden?story.suspend():story.resume();
+  last=0;dirty=true;
+});""")
+main.sub('      audio, toggle, seek, sections:viewingSections,','      story, toggle, seek, sections:viewingSections,')
+main.sub('onEnter(){cancelAnimationFrame(busy);fingers.clear()}', '''onEnter(){
+        cancelAnimationFrame(busy);fingers.clear();
+        story.resume();
+        if(preview)play();
+      }''')
+main.sub('onExit(){reset();last=0;wake();draw(performance.now())}', '''onExit(){
+        document.hidden?story.suspend():story.resume();
+        reset();last=0;wake();draw(performance.now());
+      }''')
+main.between('    const [source]=await Promise.all([','    if(!switching){',"""    story.load('runtime/'+mixes[style]+'.m4a?v=13');
+    const source=await loadWorld(document.body.dataset.folder,p=>progress(p*.83),style);
+""")
+main.sub('window.inspector={engine,seek,style,', 'window.inspector={engine,seek,story,play,toggle,style,')
+for field in ['currentTime','paused','ended','pause()']:
+    main.src = main.src.replace('audio.'+field,'story.'+field)
+main.sub('../stereo.mjs?v=4','../stereo.mjs?v=5')
+main.sub('./device.js?v=4','./device.js?v=5')
+main.save()
+
+index = File('taohuayuan/wuling/index.html')
+index.sub('main.js?v=4','main.js?v=5')
+index.save()
+
+stereo = File('taohuayuan/stereo.mjs')
+stereo.src = "import {controllerShortcuts} from './story.mjs'\n" + stereo.src
+stereo.sub('audio=ui.audio','story=ui.story')
+stereo.sub('let pinch=false, stepHeld=false, lastInk=-1','let lastInk=-1\n  const shortcuts=controllerShortcuts(ui.toggle,skip)')
+stereo.sub('time<=audio.currentTime+.02','time<=story.currentTime+.02')
+stereo.sub("hint:'右捏播放或暂停 · 左捏下一段|Pinch R to play · L for next'", "hint:'对准按钮捏合或停留 1 秒 · 移开收起|Aim and pinch or hold for 1 s'")
+stereo.sub('pinch=stepHeld=false','shortcuts()')
+stereo.between('    input(v){', '\n  })', '''    input:shortcuts,
+    release(){shortcuts()},
+    interrupt(){story.suspend()}''')
+stereo.sub('    const t=audio.currentTime','    story.resume()\n    const t=story.tick(now)')
+stereo.sub('menu:vr.menu,source:vr.source,time:t,','menu:vr.menu,source:vr.source,time:t,playing:!story.paused,')
+stereo.sub('./pico.mjs?v=4','./pico.mjs?v=5')
+stereo.sub("['light','auto'].includes(ui.level())", "['light','auto','high'].includes(ui.level())")
+stereo.sub("ui.level()==='light' ? .43 : .49", "{light:.49,auto:.61,high:.76}[ui.level()]")
+stereo.sub("ui.level()==='light' ? .21 : .28", "{light:.21,auto:.28,high:.4}[ui.level()]")
+stereo.sub('  inkSurface.width=896;inkSurface.height=504', '''  function sizeInk(){
+    const width=ui.level()==='light'?896:1344
+    if(inkSurface.width!==width){inkSurface.width=width;inkSurface.height=width*9/16}
+  }''')
+stereo.sub('    enter(){ui.onEnter();','    enter(){sizeInk();ui.onEnter();')
+stereo.sub('    anchor:stereo.anchor,', '''    playLabel:()=>story.ended?'重播|Replay':story.paused?'播放|Play':'暂停|Pause',
+    anchor:stereo.anchor,''')
+stereo.sub('source:vr.source,time:t,', 'source:vr.source,hz:renderer.xr.getSession()?.frameRate,time:t,')
+stereo.save()
+
+scene = File('taohuayuan/wuling/scene.js')
+scene.sub('(important||kind===10)&&d<6.5?1:2)', '''(important||kind===10)&&d<6.5?1:
+          this.detail>=.4&&kind===1&&d<9&&projected>55&&o.ranges[1]!==o.ranges[2]?1:2)''')
+scene.save()
+
+pico = File('taohuayuan/pico.mjs')
+pico.sub('  function interrupt() {','  function interrupt() {\n    if(state.active)opts.interrupt?.()')
+pico.sub('    opts.input?.(state)', '    state.controlsFree=free\n    opts.input?.(state)')
+pico.sub('focus(!pointer&&h>=0?state.source+h:null,now,confirm)', 'focus(!pointer&&h>=0?h:null,now,confirm)')
+pico.sub("      const dual=sources.some(s=>isController(s)&&s.handedness==='left')\n",'')
+pico.sub("if(s.handedness==='right'&&dual)spin=x","if(s.handedness==='right')spin=x")
+pico.sub('    click = true','    click = !!transient')
+pico.sub('    const key=hit+state.source','    const label=tr(opts.playLabel())\n    const key=hit+state.source+label')
+pico.sub('      text(b.text,b.x','      text(i===1?label:b.text,b.x')
+pico.sub('      await renderer.xr.setSession(session)', '''      if(session.updateTargetFrameRate&&session.supportedFrameRates?.includes(90)&&session.frameRate!==90){
+        session.updateTargetFrameRate(90).catch(()=>{})
+      }
+      await renderer.xr.setSession(session)''')
+pico.save()
+
+guide = File('taohuayuan/全空间版.md')
+guide.sub('双手柄时右摇杆横拨转向','右摇杆横拨转向')
+guide.sub('空手时，右手捏合播放或暂停，左手捏合跳到下一段。','空手时，请打开控制面再播放、暂停或选段。控制面外捏合不会改变进度。')
+guide.sub('初始画面静止，开启朗读后会跟随原作移动和切镜。','首次从桃林预览进入全空间时自动从片头播放。已选段、已播放或手动暂停时保留当前进度和状态。')
+guide.sub('「写实」和「动画」的自动、流畅档采用移动端渲染。','「写实」和「动画」的自动、流畅、高清档采用移动端渲染。高清档提高双眼分辨率和近处枝叶精度。')
+guide.sub('水墨、听雨和高画质档','水墨、听雨和精细档')
+guide.save()

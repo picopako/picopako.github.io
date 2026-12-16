@@ -6,7 +6,7 @@
 
 | 项目 | 处理 |
 | --- | --- |
-| 桃花源记 | C++ 编译为 WASM，按动画采样计算物体包围球，按视角裁剪。写实和动画的自动档提高单眼分辨率，缓存天空、花型和叶片，按当前视线投影天空，合并花木绘制，抑制远处水纹闪烁。 |
+| 桃花源记 | C++ 编译为 WASM，按动画采样计算物体包围球，按视角裁剪。写实和动画的自动档提高单眼分辨率，缓存天空、花型和叶片，按当前视线投影天空，合并花木和静态场景绘制，错开天空和倒影更新。高清档沿用移动端渲染，提高分辨率和近处枝叶细节。 |
 | 键帽信使 | 共享方块网格，每个方块只上传两个角和颜色。保留无实例化扩展的原始路径。 |
 | Sprite Stack Drive | 体素每个面只存四个角，用索引保持原来的三角形和朝向。连续绘制共用程序与属性状态。 |
 | 糖果拉力赛 | 记录每个近景和远景槽位的内容，只上传变化的连续范围。保留先前尚未上传的区段。 |
@@ -38,9 +38,13 @@ npm install --prefix "$deps" --no-audit --no-fund playwright@1.61.1 iwer@2.9.2
 export NODE_PATH="$deps/node_modules"
 node performance/visual.mjs v1
 node performance/immersive.mjs v1
+node performance/playback.mjs v1
+node performance/playback.mjs v1 high
 ```
 
 `visual.mjs` 对照方块前后像素，并在同一场景关闭、开启花木合批，对比全部像素和提交次数。这里双视口使用同一个固定投影，单独隔离批量绘制变量。`immersive.mjs` 检查各入口能否连续执行六次模拟 XR 回调，不衡量真机帧率。
+
+`playback.mjs` 在模拟全空间里测试旁白请求只返回整份文件、跳段后音频归零、手动暂停后重入、手势误触和片尾重播。
 
 `peach.mjs` 用真实场景比对绘制次序、矩阵与实例索引，另测禁用 WASM 后的 JS 路径。计时循环主动执行多次视图收集，实际快速模式会跨帧复用列表，不能把这个时间直接换算成帧率。重编译可运行 `CXX=clang++ performance/compile.sh`，需要支持 wasm32 的 LLVM 以及 wasm-ld。常规构建直接使用仓库内的 WASM。
 

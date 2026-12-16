@@ -136,7 +136,7 @@ async function run(game,dir){
         console.log(JSON.stringify(await evaluate('window.eyeInfo')));
       }
     }
-    await evaluate('inspector.seek(17.5);document.querySelector("#sound").play();true',true);
+    await evaluate('inspector.seek(17.5);if(inspector.play)inspector.play();else document.querySelector("#sound").play();true',true);
     await sleep(550);
   }
   await evaluate('xrBench.dt.length=xrBench.cpu.length=xrBench.skipped=0;true');
