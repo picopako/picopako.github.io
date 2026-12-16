@@ -55,7 +55,8 @@ try{
   page.setDefaultTimeout(90000);
   await page.addInitScript({content:runtime+`
     localStorage.setItem('wuling-quality',${JSON.stringify(level)});
-    new IWER.XRDevice(IWER.metaQuest3).installRuntime({forceInstall:true});
+    window.device=new IWER.XRDevice(IWER.metaQuest3);
+    device.installRuntime({forceInstall:true});
     const request=XRSession.prototype.requestAnimationFrame;
     XRSession.prototype.requestAnimationFrame=function(f){
       window.activeSession=this;
@@ -106,6 +107,54 @@ try{
   const again=await enter();
   assert.equal(again.time,paused);
   assert.ok(!again.playing&&!again.glError);
+  // Point both tracked controllers at real panel coordinates. A stationary
+  // trigger must never fire twice, even when select and gamepad both report it.
+  const aim=async (hand,x,y)=>{
+    await page.evaluate(([hand,x,y])=>{
+      const c=device.controllers[hand];
+      c.connected=true;
+      c.position.set(device.position.x+x,device.position.y+y,device.position.z-.35);
+      c.quaternion.set(0,0,0,1);
+    },[hand,x,y]);
+    await frames(2);
+  };
+  const frames=async n=>{
+    const before=await page.evaluate(()=>tourStats.frames);
+    await page.waitForFunction(t=>tourStats.frames>=t,before+n);
+  };
+  const trigger=async (hand,value)=>{
+    await page.evaluate(([hand,v])=>device.controllers[hand].updateButtonValue('trigger',v),[hand,value]);
+    await frames(2);
+  };
+  const read=()=>page.evaluate(()=>[tourStats.source,tourStats.menu,tourStats.hover,tourStats.playing,tourStats.time]);
+  await page.evaluate(()=>inspector.seek(208));
+  await aim('right',.16,-.15);
+  await trigger('right',1);
+  await trigger('right',0);
+  assert.deepEqual((await read()).slice(0,2),['controller',true]);
+  await aim('right',0,.127);
+  assert.deepEqual((await read()).slice(0,4),['controller',true,1,false]);
+  await trigger('right',1);
+  await frames(2);
+  assert.equal((await read())[3],true);
+  await trigger('right',0);
+  await trigger('right',1);
+  await trigger('right',0);
+  assert.equal((await read())[3],false);
+  await aim('left',.341,.127);
+  await trigger('left',1);
+  await trigger('left',0);
+  const next=await read();
+  console.log('Controller next',next);
+  assert.ok(next[4]===212.01&&next[2]===2&&!next[3]);
+  await aim('left',0,-.115);
+  assert.equal((await read())[2],4);
+  await trigger('left',1);
+  await trigger('left',0);
+  assert.equal((await read())[1],false);
+  await page.evaluate(()=>{for(const c of Object.values(device.controllers))c.connected=false});
+  await frames(3);
+  assert.notEqual((await read())[0],'controller');
   await page.evaluate(()=>{inspector.seek(247.999);inspector.play()});
   await page.waitForFunction(()=>tourStats.time===248&&!tourStats.playing);
   await page.evaluate(()=>inspector.play());

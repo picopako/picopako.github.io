@@ -390,3 +390,165 @@ guide.sub('初始画面静止，开启朗读后会跟随原作移动和切镜。
 guide.sub('「写实」和「动画」的自动、流畅档采用移动端渲染。','「写实」和「动画」的自动、流畅、高清档采用移动端渲染。高清档提高双眼分辨率和近处枝叶精度。')
 guide.sub('水墨、听雨和高画质档','水墨、听雨和精细档')
 guide.save()
+
+# Full-space scenery for the realistic edition.
+scene = File('taohuayuan/wuling/scene.js')
+scene.src+='\n'+snippet('courtyard.js')+'\n'
+scene.sub('    this.detail=1;', """    this.real=data.style==='real';
+    this.detail=1;""")
+scene.sub('    this.capacity=this.items.reduce','    if(data.extend)encloseCourtyards(this);\n    this.capacity=this.items.reduce')
+scene.sub('      if((o.kind===2)!==water)continue;', '''      if((o.kind===2)!==water||o.extension&&!this.immersive)continue;''')
+scene.sub('        if(!water){\n          if(interior', '''        if(!water){
+          if(this.real&&this.immersive){
+            if(!interior&&X<-90&&Y>85&&Y<148&&radius<25)continue;
+            if(interior&&Math.abs(X-eye.x)>18&&X<-80)continue;
+            if(!interior&&id>=this.raw.rest.length)continue;
+          }else if(id>=this.raw.rest.length)continue;
+          if(interior''')
+scene.sub('    const eco=this.detail<.74;', '''    const scenic=this.stream&&this.real&&this.immersive;
+    const eco=this.detail<.74;''')
+scene.sub('        const px=screen*radius/Math.max(.014,d);',snippet('scenic.js'))
+scene.sub('        if(o.kind===4&&radius<1.5', '        if(!scenic&&o.kind===4&&radius<1.5')
+scene.sub('        if(eco&&kind===4','        if(!scenic&&eco&&kind===4')
+scene.sub('        const lod=this.stream?',snippet('detail.js')+'this.stream?')
+scene.sub('        const range=this.stream&&o.mobileRange||o.ranges[lod];','''        const room=this.real&&this.immersive&&interior&&kind===16;
+        let range=o.ranges[lod];
+        if(shadow&&this.sunRegion!=null)range=o.ranges[2];
+        else if(room)range=o.ranges[0];
+        else if(scenic&&lod===2&&o.fieldRange)range=o.fieldRange;
+        else if(this.stream&&o.mobileRange)range=o.mobileRange;''')
+scene.save()
+world = File('taohuayuan/wuling/world.js')
+world.src+='\n'+snippet('grass.js')+'\n'
+world.sub('    this.canopy=initGeometry(gl,this.items);','    if(navigator.xr&&this.real)for(const o of this.items)fieldBlades(o);\n    this.canopy=initGeometry(gl,this.items);')
+world.sub('    super(data);',"    super({...data,extend:!!navigator.xr&&data.style==='real'});")
+world.sub('scene.js?v=5','scene.js?v=6')
+world.sub('fast.mjs?v=5','fast.mjs?v=6')
+world.save()
+device = File('taohuayuan/wuling/device.js')
+device.sub('    const cssW=canvas.clientWidth', '''    world.immersive=!!xr;
+    // Small courtyard sets fit the full lighting path. Their furniture and
+    // architectural trim are parts of one mesh, lost at coarser levels.
+    if(xr&&control.fast&&control.detail>.21&&world.real&&world.raw.cam[Math.min(5951,Math.floor(seconds*24))*32]<-80){
+      control={...control,fast:false,detail:1};
+    }
+    const cssW=canvas.clientWidth''')
+device.sub('world.js?v=5','world.js?v=6')
+device.sub('fast.mjs?v=5','fast.mjs?v=6')
+device.save()
+
+controller = File('taohuayuan/controller.mjs')
+controller.sub("!s.hand && (s.gamepad || s.gripSpace)", "!s.hand")
+controller.sub('sources,select=null)', 'sources,select=null,clickRay=null,aiming=false)')
+controller.sub('const ray=frame.getPose(s.targetRaySpace,ref)?.transform',
+               'const ray=(s===select&&clickRay)||frame.getPose(s.targetRaySpace,ref)?.transform')
+controller.sub('const held=now-t.last<2800','const held=now-t.last<2800||(aiming&&owner===s)')
+controller.sub('d>.035||angle<.996','d>.018||angle<.9985')
+controller.sub("buttons[0]?.pressed?4:pressed?3:moved?2:1",
+               "buttons[0]?.pressed?4:aiming&&s===owner?3:pressed||moved?2:1")
+controller.save()
+
+pico = File('taohuayuan/pico.mjs')
+pico.sub("controller.mjs?v=3","controller.mjs?v=4")
+pico.sub('  let controllerSelect=null', '''  let controllerSelect=null,clickRay=null,aiming=false
+  const starts=new WeakSet()''')
+pico.sub("session.addEventListener('selectstart', select)", """session.addEventListener('selectstart', select)
+      session.addEventListener('select', select)""")
+pico.sub("session.removeEventListener('selectstart',select)", """session.removeEventListener('selectstart',select)
+    session.removeEventListener('select',select)""")
+pico.sub('    controllers.reset()', '''    controllers.reset()
+    clickRay=null;aiming=false''')
+pico.sub('    if(isController(src)){controllerSelect=src;return}', '''    if(isController(src)){
+      // A complete click can fit between two display frames. Keep the ray
+      // from the event, and consume the select paired with a selectstart.
+      if(e.type==='selectstart')starts.add(src)
+      else if(starts.delete(src))return
+      controllerSelect=src
+      clickRay=e.frame.getPose(src.targetRaySpace,reference)?.transform
+      return
+    }
+    if(e.type==='select')return''')
+pico.sub('sources,controllerSelect)', 'sources,controllerSelect,clickRay,state.menu&&aiming)')
+pico.sub('    controllerSelect=null\n    if(changed)', '    controllerSelect=null;clickRay=null\n    if(changed)')
+pico.sub('trigger=selected||!!pointer.buttons[0]?.pressed', 'trigger=selected||!!pointer.buttons[0]?.pressed||pointer.buttons[0]?.value>.65')
+pico.sub('  const cursor = label', '''  const beam=mesh(new T.CylinderGeometry(.0012,.0023,1,8),0xffdec0,7)
+  beam.material.opacity=.82
+  beam.visible=false
+  const axis=vector().set(0,1,0),along=vector()
+  const cursor = label''')
+pico.sub('    current=hovering?h:-1', '''    current=hovering?h:-1
+    aiming=!!pointer&&hovering
+    state.hover=current''')
+pico.sub('    center.m.visible=state.menu', '''    beam.visible=!!pointer
+    center.m.visible=state.menu&&!pointer''')
+pico.sub('      cursor.m.position.set(0,0,-dist+.05).applyQuaternion(pose.orientation).add(pose.position)', '''      const length=Math.max(.01,dist-.012)
+      along.set(0,0,-1).applyQuaternion(pose.orientation)
+      cursor.m.position.copy(pose.position).addScaledVector(along,length)
+      if(pointer){
+        beam.position.copy(pose.position).addScaledVector(along,length*.5)
+        beam.quaternion.setFromUnitVectors(axis,along)
+        beam.scale.y=length
+        beam.material.color.setHex(current>=0?0x92ffce:0xffdec0)
+      }''')
+pico.save()
+stereo = File('taohuayuan/stereo.mjs')
+stereo.sub('pico.mjs?v=5','pico.mjs?v=6')
+stereo.sub('menu:vr.menu,source:vr.source','menu:vr.menu,hover:vr.hover,source:vr.source')
+stereo.sub("侧键播放或暂停 · 扳机确认 · 左摇杆选段","射线指向按钮 · 扳机确认 · 左摇杆选段")
+stereo.save()
+main=File('taohuayuan/wuling/main.js')
+main.sub('stereo.mjs?v=5','stereo.mjs?v=6')
+main.sub('device.js?v=5','device.js?v=6')
+main.save()
+index=File('taohuayuan/wuling/index.html')
+index.sub('main.js?v=5','main.js?v=6')
+index.save()
+
+# Cache depth for stationary trees and architecture, shared by the two eyes.
+scene=File('taohuayuan/wuling/scene.js')
+scene.sub('      this.tracks.animate(this.tick,this.m);', '''      // The full path writes wind transforms. Begin the next mobile segment
+      // from rest so that seeking to a shot gives the same visible set.
+      if(this.immersive&&this.real&&control.fast&&this.sampleTick===null)this.m.set(this.raw.rest);
+      this.tracks.animate(this.tick,this.m);''')
+scene.sub('    const span=Math.max(2.2,Math.min(85,length*1.388+1.54));', '''    const grove=control.fast&&this.real&&this.immersive;
+    const span=grove?55:Math.max(2.2,Math.min(85,length*1.388+1.54));
+    const center=grove?vec(0,pos.y< -37?-66:pos.y<54?1:110,3):aim;
+    this.sunRegion=grove?center.y+(this.sun.y<0?1000:0):null;''')
+scene.sub('const sunPos=aim.clone()', 'const sunPos=center.clone()')
+scene.sub('lookAt(sunPos,aim,UP)','lookAt(sunPos,center,UP)')
+scene.sub('      if(shadow&&(kind===3', '''      if(shadow&&this.sunRegion!=null&&(o.morph||!(kind===1||kind===7||kind===16)))continue;
+      if(shadow&&(kind===3''')
+scene.save()
+device=File('taohuayuan/wuling/device.js')
+device.sub('  let mobile;', '  let mobile,region=null;')
+device.sub('      mobile??=mobileRenderer', '''      if(world.sunRegion!=null&&region!==world.sunRegion){
+        set(shade);use(sun,1);world.draw(sun,1);
+        region=world.sunRegion;xr.shadowTime=-1;world.rebuild=true;
+        world.faces=world.batches=0;
+      }
+      mobile??=mobileRenderer''')
+device.sub('    // Head motion does not change', '    region=null;\n    // Head motion does not change')
+device.save()
+fast=File('taohuayuan/fast.mjs')
+fast.sub('c*=mix(vec3(1.),petal.rgb*2.,.38);','c*=mix(vec3(1.),petal.rgb*2.,QICHUN?.38:.93);')
+fast.sub('      if(k==4)c*=.72;', '      if(k==4&&QICHUN)c*=.72;')
+fast.sub('    let cut=world.tick<lastTick', '''    let cut=world.rebuild||world.tick<lastTick
+    world.rebuild=false''')
+fast.sub('    if(water&&(reflectionDirty||age>.13', '    if(water?.length&&(reflectionDirty||age>.13')
+fast.sub('      if(P.y>38.',snippet('lighting.glsl')+'\n      if(P.y>38.')
+fast.sub('air,1.-exp(-.007*max(0.,distanceToEye-9.))','air,1.-exp(-(QICHUN?.007:.0048)*max(0.,distanceToEye-9.))')
+fast.save()
+pico=File('taohuayuan/pico.mjs')
+pico.sub('    if(now-last>550 || last>now) { clearInput();opts.release?.() }','''    if(now-last>550 || last>now) {
+      // A slow frame must not turn a held trigger into another press.
+      const held=previous,heldMenu=menuKey
+      clearInput();opts.release?.()
+      previous=held;menuKey=heldMenu
+    }''')
+pico.sub('const confirm=(edge||click)&&(!blocked||changed&&!!pointer)', 'const confirm=(edge||click)&&(!blocked||selected||changed&&!!pointer)')
+pico.save()
+guide=File('taohuayuan/全空间版.md')
+guide.sub('指向按钮按扳机确认。','将手柄射线移到按钮上，射线变绿后按扳机确认。对准面板时保持手柄控制，不会因停留而触发按钮。')
+guide.sub('或放下后静止且无输入约 2.8 秒','或指向面板外且静止无输入约 2.8 秒')
+guide.sub('水墨、听雨和精细档保留完整渲染流程，','写实版自动和高清档在太守府和刘子骥书房恢复完整光照。水墨、听雨和精细档保留完整渲染流程，')
+guide.save()

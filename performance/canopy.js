@@ -1,22 +1,29 @@
-// Pack only referenced LOD2 vertices. A single VAO lets ANGLE submit different
+// Pack only referenced vertices across shared foliage levels. A single VAO lets ANGLE submit different
 // static scenery and foliage together without duplicating their instances.
 function packCanopy(gl,items,attribute){
   const ext=gl.getExtension('WEBGL_multi_draw')
   if(!ext)return
-  const parts=items.filter(o=>!o.morph&&o.ranges[2].len&&
-    ([1,4,7,8,17,19].includes(o.kind)||o.kind===9&&o.ranges[2].len<150000))
+  const real=gl.canvas.dataset.style==='real'
+  const meshes=items.filter(o=>!o.morph&&o.ranges[2].len&&
+    ([1,4,7,8,17,19].includes(o.kind)||real&&[0,6,11,16,18].includes(o.kind)||o.kind===9&&o.ranges[2].len<150000))
+  const parts=[]
+  for(const o of meshes){
+    const ranges=new Set([o.fieldRange||o.ranges[2]])
+    if(real&&[1,4,7,16].includes(o.kind))ranges.add(o.ranges[1])
+    for(const range of ranges)parts.push({o,range})
+  }
   if(!parts.length || parts.length>gl.getParameter(gl.MAX_TEXTURE_SIZE))return
-  const length=parts.reduce((sum,o)=>sum+o.ranges[2].len,0)
+  const length=parts.reduce((sum,part)=>sum+part.range.len,0)
   const indices=new Uint32Array(length)
   const packed=new Uint32Array(length*5)
-  let cursor=0,vertex=0
-  for(const o of parts){
-    const {at,len}=o.ranges[2]
+  let cursor=0,vertex=0,previous,remap
+  for(const {o,range} of parts){
+    const {at,len}=range
     const Index=o.long?Uint32Array:Uint16Array
     const src=new Index(o.indices.buffer,o.indices.byteOffset+at,len)
     const raw=new DataView(o.vertices.buffer,o.vertices.byteOffset,o.vertices.byteLength)
-    const remap=new Uint32Array(o.n)
-    o.canopyAt=cursor*4
+    if(previous!==o){previous=o;remap=new Uint32Array(o.n)}
+    range.canopyAt=cursor*4
     for(let j=0;j<len;j++){
       const v=src[j]
       if(!remap[v]){

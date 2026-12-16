@@ -26,11 +26,11 @@
     if(!grove)return
     for(const draw of groups){
       const {o,range,first,count}=draw
-      if(o.canopyAt===undefined||range!==o.ranges[2])continue
+      if(range.canopyAt===undefined)continue
       const at=tiles*8
       info.set(o.offset,at);info[at+3]=first
       info.set(o.extent,at+4);info[at+7]=0
-      offsets[tiles]=o.canopyAt
+      offsets[tiles]=range.canopyAt
       sizes[tiles]=range.len
       instances[tiles]=count
       draw.packed=true

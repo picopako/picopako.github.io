@@ -14,7 +14,7 @@ const {loadWorld}=await import(pathToFileURL(base+'/load.js'));
 const modules=await Promise.all([base,optimized].map(path=>import(pathToFileURL(path+'/scene.js'))));
 const data=await loadWorld(base+'/scene',()=>{});
 const scenes=modules.map(({Scene})=>{
-  const s=new Scene({...data,geometry:data.geometry.slice(0)});
+  const s=new Scene({...data,geometry:data.geometry.slice(0),tracks:data.tracks.slice(0)});
   s.uploadShape=()=>{};
   return s;
 });
@@ -57,3 +57,35 @@ function report(a){
 // Unsupported or disabled WASM must still exercise the original scalar culling.
 scenes[1].visibility=null;
 for(const time of [0,20.5,125])assert.deepEqual(frame(scenes[1],time,true),frame(scenes[0],time,true));
+
+// XR needs objects outside the film's crop. Check the actual submissions,
+// including embedded props whose parent mesh is still visible at low detail.
+const roomScene=new modules[1].Scene({...data,geometry:data.geometry.slice(0),tracks:data.tracks.slice(0),extend:true});
+roomScene.uploadShape=()=>{};
+roomScene.immersive=true;
+function inspectShot(time,yaw=0){
+  const fast=time<200;
+  const s=roomScene;
+  s.update(time,1.08,{...control,fast,detail:fast ? .28 : 1,yaw});
+  const a=s.vp.elements;
+  for(let k=0;k<16;k+=4){a[k]*=18/s.v[3]*.76;a[k+1]*=18/s.v[3]*.82}
+  s.stream=fast?new Int32Array(s.capacity):null;
+  return s.gather(0).draws;
+}
+function coverage(){
+  const blooms=inspectShot(25);
+  assert.ok(blooms.some(({o,range})=>o.kind===1&&range===o.ranges[0]&&range.len>o.ranges[2].len));
+  const aerial=inspectShot(84);
+  const count=k=>aerial.reduce((n,{o,count})=>n+(o.kind===k?count:0),0);
+  assert.ok(count(4)>6000&&count(19)>1500&&count(1)>300);
+  for(const [time,id] of [[209,1091],[227,1107],[235,1107]]){
+    assert.ok(inspectShot(time).some(({o,range})=>o.id===id&&range===o.ranges[0]));
+    assert.ok(inspectShot(time,Math.PI).some(({o})=>o.extension));
+  }
+  return [count(4),count(19),count(1)];
+}
+const visible=coverage();
+assert.deepEqual(coverage(),visible);
+roomScene.visibility=null;
+assert.deepEqual(coverage(),visible);
+console.log('Aerial grass, distant treetops, foliage',visible);
