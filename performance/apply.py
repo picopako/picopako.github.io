@@ -552,3 +552,22 @@ guide.sub('指向按钮按扳机确认。','将手柄射线移到按钮上，射
 guide.sub('或放下后静止且无输入约 2.8 秒','或指向面板外且静止无输入约 2.8 秒')
 guide.sub('水墨、听雨和精细档保留完整渲染流程，','写实版自动和高清档在太守府和刘子骥书房恢复完整光照。水墨、听雨和精细档保留完整渲染流程，')
 guide.save()
+
+# In both pinned geometry sets the two simpler hulls omit the floorboards.
+# Reuse the intact index range for the boat alone, including its reflection.
+scene = File('taohuayuan/wuling/scene.js')
+scene.sub('    this.items=readMeshes(data.geometry,this.raw.byMesh);', '''    this.items=readMeshes(data.geometry,this.raw.byMesh);
+    const hull=this.items.find(o=>o.id===(data.style==='petal'?694:718));
+    if(hull?.kind===7&&hull.n===42488)hull.ranges.fill(hull.ranges[0]);''')
+scene.save()
+for file, old, new in [
+    ('world.js','scene.js?v=6','scene.js?v=7'),
+    ('native.js',"from './scene.js'","from './scene.js?v=7'"),
+    ('device.js','world.js?v=6','world.js?v=7'),
+    ('main.js','device.js?v=6','device.js?v=7'),
+    ('main.js',"from './native.js'","from './native.js?v=7'"),
+    ('index.html','main.js?v=6','main.js?v=7'),
+]:
+    source = File('taohuayuan/wuling/'+file)
+    source.sub(old,new)
+    source.save()

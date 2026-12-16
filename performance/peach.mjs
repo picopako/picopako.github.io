@@ -19,6 +19,17 @@ const scenes=modules.map(({Scene})=>{
   return s;
 });
 assert.ok(scenes[1].visibility);
+// Normalise the single intentional LOD change in the reference. Compare all
+// other draws, including which boat instances made it through visibility.
+const referenceHull=scenes[0].items.find(o=>o.id===718);
+referenceHull.ranges.fill(referenceHull.ranges[0]);
+function checkHull(scene,id){
+  const hull=scene.items.find(o=>o.id===id);
+  assert.equal(hull.kind,7);
+  assert.equal(hull.ranges[0].len,66606);
+  for(const range of hull.ranges)assert.equal(range,hull.ranges[0]);
+}
+checkHull(scenes[1],718);
 const control={zoom:1,yaw:0,pitch:0,x:0,y:0};
 function frame(s,time,verify){
   s.update(time,1.12,control);
@@ -89,3 +100,6 @@ assert.deepEqual(coverage(),visible);
 roomScene.visibility=null;
 assert.deepEqual(coverage(),visible);
 console.log('Aerial grass, distant treetops, foliage',visible);
+
+const spring=await loadWorld(base+'/scene',()=>{},'petal');
+checkHull(new modules[1].Scene(spring),694);

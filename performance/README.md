@@ -41,13 +41,14 @@ node performance/immersive.mjs v1
 node performance/playback.mjs v1
 node performance/playback.mjs v1 high
 node performance/scenery.mjs "$deps/scene" v1 auto 25 72 84 125 209 209,180 227 235
+BOAT=1 node performance/scenery.mjs "$deps/hull" v1 auto 20.5,0,-90 33,0,-90 50,0,-90
 ```
 
 `visual.mjs` 对照方块前后像素，并在同一场景关闭、开启花木合批，对比全部像素和提交次数。这里双视口使用同一个固定投影，单独隔离批量绘制变量。`immersive.mjs` 检查各入口能否连续执行六次模拟 XR 回调，不衡量真机帧率。
 
 `playback.mjs` 在模拟全空间里测试旁白请求只返回整份文件、跳段后音频归零、手动暂停后重入、手势误触、双手柄指向和扳机点击、片尾重播。
 
-`scenery.mjs` 用相同的单眼投影截取写实版。时间后可附加转头角度，例如 `209,180` 表示在第 209 秒回头看。用 `full` 替换 `auto` 可对比原有完整光照。模拟截图不能用来估算头显帧率。
+`scenery.mjs` 用相同的单眼投影截取写实版。时间后可附加转头角度，例如 `209,180` 表示在第 209 秒回头看。用 `full` 替换 `auto` 可对比原有完整光照。设置 `BOAT=1` 将测试视角移到渔船上方，第三个数值为俯仰角，`-90` 表示垂直向下检查船板。添加 `STYLE=petal` 可检查动画版。模拟截图不能用来估算头显帧率。
 
 `peach.mjs` 用真实场景比对绘制次序、矩阵与实例索引，另测禁用 WASM 后的 JS 路径。计时循环主动执行多次视图收集，实际快速模式会跨帧复用列表，不能把这个时间直接换算成帧率。重编译可运行 `CXX=clang++ performance/compile.sh`，需要支持 wasm32 的 LLVM 以及 wasm-ld。常规构建直接使用仓库内的 WASM。
 
