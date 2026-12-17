@@ -1,7 +1,11 @@
         // The original roofs, blossom sprays and tree crowns carry the ink
         // contours. Keep their film LOD in the foreground, including wide XR shots.
         const painted=scenic&&this.art&&(kind===0||kind===1||kind===7||kind===16||kind===19||important);
-        const size=painted?projected*Math.min(this.detail>1?1.65:1.12,screen/760):0;
+        // The fourth row gives forward depth even for an asymmetric lens.
+        // Protect objects whose sphere can reach the centre of either eye.
+        const peripheral=painted&&!important&&d>6&&
+          vp[3]*X+vp[7]*Y+vp[11]*Z+vp[15]+radius<.85*d;
+        const size=painted?projected*Math.min(this.detail>1?1.65:1.12,screen/760)*(peripheral ? .54 : 1):0;
         const lod=scenic&&this.art&&o.fieldRange?(d<5?0:d<25?1:2):
           painted&&(hair||size>243)?0:painted&&size>66?1:scenic?(
           kind===1&&d<3.5&&px>34?0:

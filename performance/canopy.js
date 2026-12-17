@@ -3,14 +3,13 @@
 function packCanopy(gl,items,attribute){
   const ext=gl.getExtension('WEBGL_multi_draw')
   if(!ext)return
-  const classic=gl.canvas.dataset.style!=='petal'
   const meshes=items.filter(o=>!o.morph&&o.ranges[2].len&&
-    ([1,4,7,8,17,19].includes(o.kind)||classic&&[0,6,11,16,18].includes(o.kind)||o.kind===9&&o.ranges[2].len<150000))
+    ([0,1,4,6,7,8,11,16,17,18,19].includes(o.kind)||o.kind===9&&o.ranges[2].len<150000))
   const parts=[]
   for(const o of meshes){
     const ranges=new Set([o.fieldRange||o.ranges[2]])
-    if(classic&&gl.canvas.dataset.style!=='real'&&o.fieldRange)ranges.add(o.ranges[2])
-    if(classic&&[1,4,7,16].includes(o.kind))ranges.add(o.ranges[1])
+    if(gl.canvas.dataset.style!=='real'&&o.fieldRange)ranges.add(o.ranges[2])
+    if([1,4,7,16].includes(o.kind))ranges.add(o.ranges[1])
     for(const range of ranges)parts.push({o,range})
   }
   if(!parts.length || parts.length>gl.getParameter(gl.MAX_TEXTURE_SIZE))return

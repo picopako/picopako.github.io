@@ -19,12 +19,12 @@
   function refreshSky(cut){
     const m=world.vp.elements
     viewDir.set(m[3],m[7],m[11]).normalize()
-    if(!cut && Math.abs(world.time-skyTime)<.125 && viewDir.dot(cloudDir)>.997)return
+    if(!cut && Math.abs(world.time-skyTime)<.125 && viewDir.dot(cloudDir)>(art ? .982 : .997))return
     skyTime=world.time
     cloudDir.copy(viewDir)
     cloudVP.copy(world.vp)
     const a=cloudVP.elements
-    for(let k=0;k<16;k+=4){a[k]*=.77;a[k+1]*=.8}
+    for(let k=0;k<16;k+=4){a[k]*=art ? .66 : .77;a[k+1]*=art ? .72 : .8}
     g.bindFramebuffer(g.FRAMEBUFFER,cloud.fb)
     g.viewport(0,0,cloud.w,cloud.h)
     g.clear(g.DEPTH_BUFFER_BIT)

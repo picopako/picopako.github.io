@@ -32,7 +32,7 @@ try{
   console.log('Keycap',keys);
   assert.ok(keys.max<=1);
   assert.equal(keys.stats[1].vertexUploadBytes,900*28);
-  await page.goto('http://127.0.0.1:18641/'+version+'/taohuayuan/wuling/?check&gpu=gl&muted=1&t=20.5');
+  await page.goto('http://127.0.0.1:18641/'+version+'/taohuayuan/wuling/?style=real&check&gpu=gl&muted=1&t=20.5');
   await page.waitForFunction(()=>window.inspector?.engine?.world,null,{timeout:90000});
   const result=await page.evaluate(renderTest);
   console.log('Peach',result);

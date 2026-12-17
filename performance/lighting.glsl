@@ -1,4 +1,4 @@
-      if(!QICHUN&&pass==0){
+      if(pass==0){
         // One hardware-filtered shadow lookup. This map contains stationary
         // branches and buildings only. It is shared by the whole shot.
         vec3 q=(shadowMatrix*vec4(P+n*eps,1.)).xyz*.5+.5;

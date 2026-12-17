@@ -12,6 +12,8 @@
   }
   const capacity=grove?canopy.capacity:0
   const offsets=new Int32Array(capacity),sizes=new Int32Array(capacity)
+  const mirrorOffsets=new Int32Array(capacity),mirrorSizes=new Int32Array(capacity)
+  let reflectedFaces=0
   const instances=new Int32Array(capacity),info=new Float32Array(capacity*8)
   let tiles=0,metadata
   if(grove){
@@ -23,10 +25,21 @@
   }
   function batchCanopy(){
     tiles=0
-    if(!grove)return
+    reflectedFaces=0
+    // Reuse instance offsets. Water ripples hide the finest leaves and
+    // individual grass blades, so the reflection only needs the coarse range.
     for(const draw of groups){
       const {o,range,first,count}=draw
-      if(range.canopyAt===undefined)continue
+      const coarse=art&&!o.morph?(o.fieldRange||o.mobileRange||o.ranges[2]):range
+      draw.reflection=coarse.len<range.len?coarse:range
+      if(!grove||range.canopyAt===undefined||tiles===capacity){
+        reflectedFaces+=draw.reflection.len/3*count
+        continue
+      }
+      const reflected=draw.reflection.canopyAt===undefined?range:draw.reflection
+      reflectedFaces+=reflected.len/3*count
+      mirrorOffsets[tiles]=reflected.canopyAt
+      mirrorSizes[tiles]=reflected.len
       const at=tiles*8
       info.set(o.offset,at);info[at+3]=first
       info.set(o.extent,at+4);info[at+7]=0

@@ -268,14 +268,17 @@ fast.sub('    g.bindVertexArray(null)\n  }\n  const render=xr=>{', '''    if(p==
       bind(6,mask.color,grove.cutouts)
       bind(7,metadata,grove.drawInfo)
       g.bindVertexArray(canopy.vao)
-      canopy.ext.multiDrawElementsInstancedWEBGL(g.TRIANGLES,sizes,0,g.UNSIGNED_INT,offsets,0,instances,0,tiles)
+      canopy.ext.multiDrawElementsInstancedWEBGL(g.TRIANGLES,pass===2?mirrorSizes:sizes,0,
+        g.UNSIGNED_INT,pass===2?mirrorOffsets:offsets,0,instances,0,tiles)
       world.batches-=tiles-1
     }
     g.bindVertexArray(null)
   }
   const render=xr=>{''')
-fast.sub('    for(const {o,count,first,range} of list){', '''    for(const {o,count,first,range,packed} of list){
-      if(packed)continue''')
+fast.sub('    for(const {o,count,first,range} of list){', '''    for(const draw of list){
+      if(draw.packed)continue
+      const {o,count,first}=draw
+      const range=pass===2?draw.reflection:draw.range''')
 fast.sub('    animator.dispose()', '    animator.dispose()\n    if(grove){g.deleteProgram(grove.id);g.deleteTexture(metadata)}')
 # Ordinary culls do not invalidate the projected reflection. Refresh both caches on cuts.
 fast.sub('    collect(xr)', '''    let cut=world.tick<lastTick
@@ -387,32 +390,33 @@ guide = File('taohuayuan/全空间版.md')
 guide.sub('双手柄时右摇杆横拨转向','右摇杆横拨转向')
 guide.sub('空手时，右手捏合播放或暂停，左手捏合跳到下一段。','空手时，请打开控制面再播放、暂停或选段。控制面外捏合不会改变进度。')
 guide.sub('初始画面静止，开启朗读后会跟随原作移动和切镜。','首次从桃林预览进入全空间时自动从片头播放。已选段、已播放或手动暂停时保留当前进度和状态。')
-guide.sub('「写实」和「动画」的自动、流畅档采用移动端渲染。','「写实」和「动画」的自动、流畅、高清档采用移动端渲染。高清档提高双眼分辨率和近处枝叶精度。')
+guide.sub('「写实」的自动、流畅档采用移动端渲染。','「写实」的自动、流畅、高清档采用移动端渲染。高清档提高双眼分辨率和近处枝叶精度。')
 guide.sub('水墨、听雨和高画质档','水墨、听雨和精细档')
 guide.save()
 
 # The realistic, ink and rain editions share the same scene geometry.
 scene = File('taohuayuan/wuling/scene.js')
 scene.src+='\n'+snippet('courtyard.js')+'\n'
-scene.sub('    this.detail=1;', """    this.classic=data.style!=='petal';
-    this.art=data.style==='ink'||data.style==='rain';
+scene.sub('    this.detail=1;', """    this.art=data.style==='ink'||data.style==='rain';
     this.detail=1;""")
 scene.sub('    this.capacity=this.items.reduce','    if(data.extend)encloseCourtyards(this);\n    this.capacity=this.items.reduce')
 scene.sub('      if((o.kind===2)!==water)continue;', '''      if((o.kind===2)!==water||o.extension&&!this.immersive)continue;''')
 scene.sub('        if(!water){\n          if(interior', '''        if(!water){
-          if(this.classic&&this.immersive){
+          if(this.immersive){
             if(!interior&&X<-90&&Y>85&&Y<148&&radius<25)continue;
             if(interior&&Math.abs(X-eye.x)>18&&X<-80)continue;
             if(!interior&&id>=this.raw.rest.length)continue;
           }else if(id>=this.raw.rest.length)continue;
           if(interior''')
-scene.sub('    const eco=this.detail<.74;', '''    const scenic=this.stream&&this.classic&&this.immersive;
+scene.sub('    const eco=this.detail<.74;', '''    const scenic=this.stream&&this.immersive;
     const eco=this.detail<.74;''')
 scene.sub('        const px=screen*radius/Math.max(.014,d);',snippet('scenic.js'))
 scene.sub('        if(o.kind===4&&radius<1.5', '        if(!scenic&&o.kind===4&&radius<1.5')
 scene.sub('        if(eco&&kind===4','        if(!scenic&&eco&&kind===4')
+scene.sub('    const eco=this.detail<.74;', '''    const vp=this.vp.elements;
+    const eco=this.detail<.74;''')
 scene.sub('        const lod=this.stream?',snippet('detail.js')+'this.stream?')
-scene.sub('        const range=this.stream&&o.mobileRange||o.ranges[lod];','''        const room=this.classic&&this.immersive&&interior&&kind===16;
+scene.sub('        const range=this.stream&&o.mobileRange||o.ranges[lod];','''        const room=this.immersive&&interior&&kind===16;
         let range=o.ranges[lod];
         if(shadow&&this.sunRegion!=null)range=o.ranges[this.art&&kind===1?1:2];
         else if(room)range=o.ranges[0];
@@ -422,8 +426,8 @@ scene.sub('        const range=this.stream&&o.mobileRange||o.ranges[lod];','''  
 scene.save()
 world = File('taohuayuan/wuling/world.js')
 world.src+='\n'+snippet('grass.js')+'\n'
-world.sub('    this.canopy=initGeometry(gl,this.items);','    if(navigator.xr&&this.classic)for(const o of this.items)fieldBlades(o);\n    this.canopy=initGeometry(gl,this.items);')
-world.sub('    super(data);',"    super({...data,extend:!!navigator.xr&&data.style!=='petal'});")
+world.sub('    this.canopy=initGeometry(gl,this.items);','    if(navigator.xr)for(const o of this.items)fieldBlades(o);\n    this.canopy=initGeometry(gl,this.items);')
+world.sub('    super(data);',"    super({...data,extend:!!navigator.xr});")
 world.sub('scene.js?v=5','scene.js?v=6')
 world.sub('fast.mjs?v=5','fast.mjs?v=6')
 world.save()
@@ -435,7 +439,7 @@ device.sub('    const cssW=canvas.clientWidth', '''    world.immersive=!!xr;
     }
     // Small courtyard sets fit the full lighting path. Their furniture and
     // architectural trim are parts of one mesh, lost at coarser levels.
-    if(xr&&control.fast&&control.detail>.21&&world.classic&&!art&&world.raw.cam[Math.min(5951,Math.floor(seconds*24))*32]<-80){
+    if(xr&&control.fast&&control.detail>.21&&!art&&world.raw.cam[Math.min(5951,Math.floor(seconds*24))*32]<-80){
       control={...control,fast:false,detail:1};
     }
     const cssW=canvas.clientWidth''')
@@ -514,9 +518,9 @@ index.save()
 scene=File('taohuayuan/wuling/scene.js')
 scene.sub('      this.tracks.animate(this.tick,this.m);', '''      // The full path writes wind transforms. Begin the next mobile segment
       // from rest so that seeking to a shot gives the same visible set.
-      if(this.immersive&&this.classic&&control.fast&&this.sampleTick===null)this.m.set(this.raw.rest);
+      if(this.immersive&&control.fast&&this.sampleTick===null)this.m.set(this.raw.rest);
       this.tracks.animate(this.tick,this.m);''')
-scene.sub('    const span=Math.max(2.2,Math.min(85,length*1.388+1.54));', '''    const grove=control.fast&&this.classic&&this.immersive;
+scene.sub('    const span=Math.max(2.2,Math.min(85,length*1.388+1.54));', '''    const grove=control.fast&&this.immersive;
     const room=grove&&pos.x< -80;
     const span=room?20:grove?55:Math.max(2.2,Math.min(85,length*1.388+1.54));
     const center=room?vec(pos.x< -135?-151:-114,118,2):grove?vec(0,pos.y< -37?-66:pos.y<54?1:110,3):aim;
@@ -537,13 +541,13 @@ device.sub('      mobile??=mobileRenderer', '''      if(world.sunRegion!=null&&r
 device.sub('    // Head motion does not change', '    region=null;\n    // Head motion does not change')
 device.save()
 fast=File('taohuayuan/fast.mjs')
-fast.sub('c*=mix(vec3(1.),petal.rgb*2.,.38);','c*=mix(vec3(1.),petal.rgb*2.,QICHUN?.38:.93);')
-fast.sub('      if(k==4)c*=.72;', '      if(k==4&&QICHUN)c*=.72;')
+fast.sub('c*=mix(vec3(1.),petal.rgb*2.,.38);','c*=mix(vec3(1.),petal.rgb*2.,.93);')
+fast.sub('      if(k==4)c*=.72;', '')
 fast.sub('    let cut=world.tick<lastTick', '''    let cut=world.rebuild||world.tick<lastTick
     world.rebuild=false''')
 fast.sub('    if(water&&(reflectionDirty||age>.13', '    if(water?.length&&(reflectionDirty||age>.13')
 fast.sub('      if(P.y>38.',snippet('lighting.glsl')+'\n      if(P.y>38.')
-fast.sub('air,1.-exp(-.007*max(0.,distanceToEye-9.))','air,1.-exp(-(QICHUN?.007:.0048)*max(0.,distanceToEye-9.))')
+fast.sub('air,1.-exp(-.007*max(0.,distanceToEye-9.))','air,1.-exp(-.0048*max(0.,distanceToEye-9.))')
 fast.save()
 pico=File('taohuayuan/pico.mjs')
 pico.sub('    if(now-last>550 || last>now) { clearInput();opts.release?.() }','''    if(now-last>550 || last>now) {
@@ -557,14 +561,14 @@ pico.save()
 guide=File('taohuayuan/全空间版.md')
 guide.sub('指向按钮按扳机确认。','将手柄射线移到按钮上，射线变绿后按扳机确认。对准面板时保持手柄控制，不会因停留而触发按钮。')
 guide.sub('或放下后静止且无输入约 2.8 秒','或指向面板外且静止无输入约 2.8 秒')
-guide.sub('水墨、听雨和精细档保留完整渲染流程，','写实版自动和高清档在太守府和刘子骥书房恢复完整光照。水墨、听雨和精细档保留完整渲染流程，')
+guide.sub('水墨、听雨和精细档保留完整渲染流程，','水墨和听雨默认双眼独立成像，转头时按最新姿态更新视野。精细档保留完整渲染流程，')
 guide.save()
 
-# In both pinned geometry sets the two simpler hulls omit the floorboards.
+# The two simpler hulls omit the floorboards.
 # Reuse the intact index range for the boat alone, including its reflection.
 scene = File('taohuayuan/wuling/scene.js')
 scene.sub('    this.items=readMeshes(data.geometry,this.raw.byMesh);', '''    this.items=readMeshes(data.geometry,this.raw.byMesh);
-    const hull=this.items.find(o=>o.id===(data.style==='petal'?694:718));
+    const hull=this.items.find(o=>o.id===718);
     if(hull?.kind===7&&hull.n===42488)hull.ranges.fill(hull.ranges[0]);''')
 scene.save()
 for file, old, new in [
@@ -668,3 +672,36 @@ fast.sub('''      g.drawArrays(g.TRIANGLES,0,3)
   render.dispose=()=>{
     art?.dispose()''')
 fast.save()
+
+# The XR swapchain still receives both current eye poses every callback.
+device=File('taohuayuan/wuling/device.js')
+device.src="import {Matrix4,Vector3} from '../vendor/three.module.js';\n"+device.src
+device.sub('function target(g,w,h,depthOnly,hdr,levels=1)', 'function target(g,w,h,depthOnly,hdr,levels=1,colorOnly=false)')
+device.sub('const depth=add(g.DEPTH_COMPONENT24', 'const depth=colorOnly?null:add(g.DEPTH_COMPONENT24')
+device.sub('  function frame(seconds,control,widthLimit=1600,xr=null){',snippet('pose.js')+'\n  function renderFrame(seconds,control,widthLimit=1600,xr=null){')
+device.sub('releaseXR(){mobile?.dispose();', 'releaseXR(){film?.dispose();film=null;mobile?.dispose();')
+device.save()
+stereo=File('taohuayuan/stereo.mjs')
+stereo.sub('    stereo.turn=vr.turn', '''    stereo.turn=vr.turn
+    stereo.timestamp=now
+    stereo.hz=renderer.xr.getSession()?.frameRate''')
+stereo.save()
+fast=File('taohuayuan/fast.mjs')
+fast.sub('a[i]*=.76;a[i+1]*=.82','a[i]*=art ? .88 : .76;a[i+1]*=art ? .91 : .82')
+fast.sub('origin.distanceTo(world.eye)>.86||front.dot(lastDirection)<.988||', '''origin.distanceTo(world.eye)>.86||front.dot(lastDirection)<(art ? .997 : .988)||''')
+fast.sub('front.dot(lastDirection)<.988||xr.turn!==xr.lastTurn', '(!art&&front.dot(lastDirection)<.988)||xr.turn!==xr.lastTurn')
+fast.sub('world.faces+=faces;world.batches+=groups.length+1','world.faces+=reflectedFaces;world.batches+=groups.length+1')
+fast.sub('  let lastReflection=-Infinity','  const reflectedDir=world.eye.clone()\n  let lastReflection=-Infinity')
+fast.sub('    if(water?.length&&(reflectionDirty||age>.13&&(!skyDrawn||age>.19))){', '''    const facing=reflectedDir.dot(front)
+    const refresh=art
+      ? facing<.961||(!skyDrawn&&(facing<.987||age>.17))||age>.24
+      : age>.13&&(!skyDrawn||age>.19)
+    if(water?.length&&(reflectionDirty||refresh)){
+      reflectedDir.copy(front)''')
+fast.save()
+for name in ['index.html','main.js','device.js','world.js','native.js','scene.js']:
+    f=File('taohuayuan/wuling/'+name)
+    f.src=f.src.replace('?v=8','?v=9').replace('stereo.mjs?v=6','stereo.mjs?v=9')
+    for dependency in ['palette.js','load.js']:
+        f.src=f.src.replace("from './"+dependency+"'", "from './"+dependency+"?v=9'")
+    f.save()

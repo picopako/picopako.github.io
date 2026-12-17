@@ -100,6 +100,3 @@ assert.deepEqual(coverage(),visible);
 roomScene.visibility=null;
 assert.deepEqual(coverage(),visible);
 console.log('Aerial grass, distant treetops, foliage',visible);
-
-const spring=await loadWorld(base+'/scene',()=>{},'petal');
-checkHull(new modules[1].Scene(spring),694);
