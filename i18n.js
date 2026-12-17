@@ -191,7 +191,14 @@ const portMessages = {
     "taohuayuanGenre": "山水漫游",
     "taohuayuanDesc": "随渔舟穿过桃林，听李立宏朗读《桃花源记》。写实、动画、水墨、听雨四种画面，翻掌或注视桃花即可选段。",
     "taohuayuan": "溪水与两岸桃林",
-    "taohuayuanShots": "查看截图：桃花源记"
+    "taohuayuanShots": "查看截图：桃花源记",
+    "starflightName": "星海漫游",
+    "starflightGenre": "太空探索",
+    "starflightDesc": "从天宫空间站出发，追上旅行者 1 号，再飞往银河系中心。用手势或手柄探索 35 个地点。",
+    "starflight": "宇航员在地球上空飞向天宫空间站",
+    "starflightShots": "查看星海漫游截图",
+    "starflightVoyager": "旅行者 1 号的金唱片封套",
+    "starflightHole": "银河系中心的黑洞与吸积盘"
   },
   "zh-TW": {
     "draftNotice": "版本預覽：標為「待上線」的作品尚無公開頁面。",
@@ -233,7 +240,14 @@ const portMessages = {
     "taohuayuanGenre": "山水漫遊",
     "taohuayuanDesc": "隨漁舟穿過桃林，聽李立宏朗讀《桃花源記》。寫實、動畫、水墨、聽雨四種畫面，翻掌或注視桃花即可選段。",
     "taohuayuan": "溪水與兩岸桃林",
-    "taohuayuanShots": "查看截圖：桃花源記"
+    "taohuayuanShots": "查看截圖：桃花源記",
+    "starflightName": "星海漫遊",
+    "starflightGenre": "太空探索",
+    "starflightDesc": "從天宮太空站出發，追上航海家一號，再飛往銀河系中心。用手勢或控制器探索 35 個地點。",
+    "starflight": "太空人在地球上空飛向天宮太空站",
+    "starflightShots": "查看星海漫遊截圖",
+    "starflightVoyager": "航海家一號的金唱片封套",
+    "starflightHole": "銀河系中心的黑洞與吸積盤"
   },
   "en": {
     "draftNotice": "Release preview: projects marked pending do not have public pages yet.",
@@ -275,7 +289,14 @@ const portMessages = {
     "taohuayuanGenre": "Scenic tour",
     "taohuayuanDesc": "Follow the fishing boat through the peach grove in four visual styles, with Chinese narration. Turn your palm up or look at the blossom to choose a chapter.",
     "taohuayuan": "A stream with peach blossom trees on both banks",
-    "taohuayuanShots": "View screenshot: Peach Blossom Spring"
+    "taohuayuanShots": "View screenshot: Peach Blossom Spring",
+    "starflightName": "Starflight",
+    "starflightGenre": "Space exploration",
+    "starflightDesc": "Fly from Tiangong to Voyager 1 and the heart of the Milky Way. Explore 35 destinations with hand gestures or controllers. Chinese interface.",
+    "starflight": "An astronaut approaching Tiangong above Earth",
+    "starflightShots": "View Starflight screenshots",
+    "starflightVoyager": "The cover of the Voyager 1 Golden Record",
+    "starflightHole": "A black hole and its accretion disk at the Galactic Center"
   },
   "fr": {
     "draftNotice": "Aperçu de publication : les projets signalés ne sont pas encore en ligne.",
@@ -317,7 +338,14 @@ const portMessages = {
     "taohuayuanGenre": "Promenade",
     "taohuayuanDesc": "Suivez la barque sous les pêchers. Quatre styles visuels et une narration en chinois. Tournez la paume vers le ciel ou regardez la fleur pour choisir un chapitre.",
     "taohuayuan": "Un ruisseau bordé de pêchers en fleurs",
-    "taohuayuanShots": "Voir la capture : La Source aux fleurs de pêcher"
+    "taohuayuanShots": "Voir la capture : La Source aux fleurs de pêcher",
+    "starflightName": "Starflight",
+    "starflightGenre": "Exploration spatiale",
+    "starflightDesc": "Quittez Tiangong, rattrapez Voyager 1 et rejoignez le cœur de la Voie lactée. Explorez 35 lieux avec les mains ou les manettes. Interface en chinois.",
+    "starflight": "Un astronaute en approche de Tiangong au-dessus de la Terre",
+    "starflightShots": "Voir les captures de Starflight",
+    "starflightVoyager": "La pochette du disque d’or de Voyager 1",
+    "starflightHole": "Le trou noir et son disque d’accrétion au centre de la Voie lactée"
   },
   "ja": {
     "draftNotice": "公開前のプレビューです。「公開待ち」の作品はまだ公開されていません。",
@@ -359,7 +387,14 @@ const portMessages = {
     "taohuayuanGenre": "風景散策",
     "taohuayuanDesc": "桃林を抜ける小舟を追い、4つの画風と中国語の朗読で『桃花源記』を楽しめます。手のひらを上に向けるか、桃の花を見つめて章を選べます。",
     "taohuayuan": "両岸に桃の花が咲く小川",
-    "taohuayuanShots": "スクリーンショットを見る：桃花源記"
+    "taohuayuanShots": "スクリーンショットを見る：桃花源記",
+    "starflightName": "星海漫遊",
+    "starflightGenre": "宇宙探索",
+    "starflightDesc": "天宮宇宙ステーションを出発し、ボイジャー1号を追って銀河の中心へ。手の動きやコントローラーで35か所を探索できます。中国語版。",
+    "starflight": "地球上空で天宮に近づく宇宙飛行士",
+    "starflightShots": "星海漫遊のスクリーンショットを見る",
+    "starflightVoyager": "ボイジャー1号のゴールデンレコードのカバー",
+    "starflightHole": "銀河中心のブラックホールと降着円盤"
   },
   "de": {
     "draftNotice": "Veröffentlichungsvorschau: Markierte Projekte haben noch keine öffentliche Seite.",
@@ -401,7 +436,14 @@ const portMessages = {
     "taohuayuanGenre": "Landschaftstour",
     "taohuayuanDesc": "Folge dem Fischerboot durch den Pfirsichhain. Vier Bildstile und chinesische Lesung. Öffne die Kapitelauswahl mit der Handfläche nach oben oder einem Blick auf die Blüte.",
     "taohuayuan": "Ein Bach mit blühenden Pfirsichbäumen an beiden Ufern",
-    "taohuayuanShots": "Bild ansehen: Der Pfirsichblütenquell"
+    "taohuayuanShots": "Bild ansehen: Der Pfirsichblütenquell",
+    "starflightName": "Starflight",
+    "starflightGenre": "Weltraumreise",
+    "starflightDesc": "Fliege von Tiangong über Voyager 1 ins Zentrum der Milchstraße. Erkunde 35 Ziele per Handgesten oder Controller. Oberfläche auf Chinesisch.",
+    "starflight": "Ein Astronaut nähert sich Tiangong über der Erde",
+    "starflightShots": "Screenshots von Starflight ansehen",
+    "starflightVoyager": "Die Hülle der goldenen Schallplatte von Voyager 1",
+    "starflightHole": "Schwarzes Loch mit Akkretionsscheibe im Zentrum der Milchstraße"
   },
   "es": {
     "draftNotice": "Vista previa: los proyectos marcados como pendientes aún no tienen página pública.",
@@ -443,7 +485,14 @@ const portMessages = {
     "taohuayuanGenre": "Paseo",
     "taohuayuanDesc": "Sigue la barca entre los melocotoneros en cuatro estilos visuales, con narración en chino. Gira la palma hacia arriba o mira la flor para elegir un capítulo.",
     "taohuayuan": "Un arroyo entre melocotoneros en flor",
-    "taohuayuanShots": "Ver captura: El manantial de las flores de melocotón"
+    "taohuayuanShots": "Ver captura: El manantial de las flores de melocotón",
+    "starflightName": "Starflight",
+    "starflightGenre": "Exploración espacial",
+    "starflightDesc": "Sal de Tiangong, alcanza la Voyager 1 y vuela al centro de la Vía Láctea. Explora 35 destinos con gestos o mandos. Interfaz en chino.",
+    "starflight": "Un astronauta se acerca a Tiangong sobre la Tierra",
+    "starflightShots": "Ver capturas de Starflight",
+    "starflightVoyager": "La cubierta del disco de oro de la Voyager 1",
+    "starflightHole": "El agujero negro y su disco de acreción en el centro de la galaxia"
   },
   "ko": {
     "draftNotice": "출시 미리보기입니다. 출시 대기 표시가 있는 작품은 아직 공개되지 않았습니다.",
@@ -485,7 +534,14 @@ const portMessages = {
     "taohuayuanGenre": "풍경 산책",
     "taohuayuanDesc": "복숭아꽃 사이로 어선을 따라가며 네 가지 화풍과 중국어 낭독을 즐겨 보세요. 손바닥을 위로 펼치거나 복숭아꽃을 바라보면 장을 고를 수 있습니다.",
     "taohuayuan": "양쪽 둑에 복숭아꽃이 핀 시냇가",
-    "taohuayuanShots": "스크린샷 보기: 도화원기"
+    "taohuayuanShots": "스크린샷 보기: 도화원기",
+    "starflightName": "스타플라이트",
+    "starflightGenre": "우주 탐험",
+    "starflightDesc": "톈궁 우주 정거장에서 출발해 보이저 1호를 따라잡고 은하 중심까지 날아가세요. 손동작이나 컨트롤러로 35곳을 탐험하세요. 중국어 인터페이스입니다.",
+    "starflight": "지구 상공에서 톈궁에 접근하는 우주인",
+    "starflightShots": "스타플라이트 스크린샷 보기",
+    "starflightVoyager": "보이저 1호의 골든 레코드 덮개",
+    "starflightHole": "우리 은하 중심의 블랙홀과 강착 원반"
   }
 };
 for (const locale of Object.keys(portMessages)) Object.assign(messages[locale], portMessages[locale]);

@@ -28,6 +28,7 @@
 | 静水鱼缸 | [Pages](https://picopako.pages.dev/stillwater-aquarium/) | [GitHub](https://github.com/picopako/stillwater-aquarium) | [Candela683](https://github.com/Candela683/stillwater-aquarium) |
 | 城堡速降 · Bellows XR | [Pages](https://picopako.pages.dev/citadel-downhill/) | [GitHub](https://github.com/picopako/citadel-downhill) | [Dara Adedeji](https://github.com/SunkenInTime/citadel-downhill) |
 | 桃花源记 · PICO 版 | [Pages](https://picopako.pages.dev/taohuayuan/) | [GitHub](https://github.com/picopako/taohuayuan/tree/pico-edition) | 陶渊明原文，李立宏朗读，[宝玉原作](https://github.com/JimLiu/taohuayuan) |
+| 星海漫游 | [Pages](https://picopako.pages.dev/starflight/) | [GitHub](https://github.com/picopako/starflight) | [天文影像与软件来源](https://github.com/picopako/starflight/blob/main/public/credits.txt) |
 
 开发与真机测试：[PICO Space Pro 手势与注视输入验收](docs/pico-input.md)。
 
@@ -36,7 +37,7 @@
 日常使用 Cloudflare Pages 直接上传。修改子项目后，将 `projects.lock` 对应行的版本更新为已发布分支的完整提交 SHA。第三列是该版本的静态目录。需要 Bash、curl、tar、Git 和 Node.js 24。
 
 - 预览整站可运行 `./build-pages.sh "$PWD/site-preview"`，然后运行 `python3 -m http.server --directory site-preview`。输出目录必须是新目录。首次下载的项目按提交缓存在用户缓存目录中。
-- 发布时运行 `./deploy-pages.sh`。脚本用当前工作区的首页及锁定的九个项目生成临时站点，通过 Wrangler 上传到 Cloudflare Pages 的 picopako 项目。请先确认本机修改可以公开。
+- 发布时运行 `./deploy-pages.sh`。脚本用当前工作区的首页及锁定的项目生成临时站点，通过 Wrangler 上传到 Cloudflare Pages 的 picopako 项目。请先确认本机修改可以公开。
 - 凭据从环境变量 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 获取。也可在本地设置 `git config --local picopako.cloudflareHost <SSH别名>` 和 `git config --local picopako.cloudflareProfile <配置名>`，通过 SSH 读取远端 `~/.config/cloudflare/<配置名>-account.txt` 与 `<配置名>.txt`。请勿提交凭据。
 - GitHub Pages 是备用站。在 Actions 选择 **Publish GitHub Pages backup**，手动运行 main 分支即可发布到 [备用地址](https://picopako.github.io/)。推送代码不会触发该工作流。
 

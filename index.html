@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://picopako.pages.dev/assets/space-pro.webp">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css?v=viewport-thumbs-1">
-  <script defer src="i18n.js?v=1a9ac8b3be"></script>
+  <script defer src="i18n.js?v=fe75a5ea3e"></script>
   <script defer src="app.js?v=viewport-thumbs-2"></script>
 </head>
 <body>
@@ -66,6 +66,22 @@
       </div>
       <p class="draft-notice" data-text="draftNotice" hidden>版本预览：带「待上线」标记的项目还没有公开页面。</p>
       <div class="games">
+        <article>
+          <button class="preview" aria-label="查看截图：星海漫游" data-label="starflightShots" data-gallery="starflight,starflightVoyager,starflightHole">
+            <img data-thumb="assets/thumbs/starflight-480.webp" data-alt="starflight" alt="宇航员在地球上空飞向天宫空间站" width="480" height="270" decoding="async" fetchpriority="low">
+            <noscript><img src="assets/thumbs/starflight-480.webp" alt="宇航员在地球上空飞向天宫空间站" width="480" height="270" loading="lazy" decoding="async" fetchpriority="low"></noscript>
+            <span class="tag" data-text="starflightGenre">太空探索</span><span class="expand"><svg><use href="#expand"/></svg></span>
+          </button>
+          <div class="details">
+            <h3 data-text="starflightName">星海漫游</h3>
+            <p data-text="starflightDesc">从天宫空间站出发，追上旅行者 1 号，再飞往银河系中心。用手势或手柄探索 35 个地点。</p>
+            <span class="release-note" data-text="hardwareTest">头显待验收</span>
+            <div class="actions">
+              <a class="play" href="./starflight/"><svg><use href="#play"/></svg><span data-text="play">开始游戏</span></a>
+              <a class="source" href="https://github.com/picopako/starflight" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span data-text="source">项目源码</span></a>
+            </div>
+          </div>
+        </article>
         <article>
           <button class="preview" aria-label="查看霍格沃茨魔法过山车截图" data-label="coasterShots" data-gallery="castle,hall,dragon">
             <img data-thumb="assets/thumbs/castle-480.webp" data-alt="castle" alt="沿铁轨驶向霍格沃茨城堡" width="480" height="270" decoding="async" fetchpriority="low">
