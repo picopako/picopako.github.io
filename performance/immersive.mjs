@@ -23,10 +23,15 @@ try{
         return request.call(this,(t,frame)=>{f(t,frame);window.count++})
       };
     `});
-    await page.goto('http://127.0.0.1:18641/'+version+'/'+game+'/',{waitUntil:'domcontentloaded',timeout:90000});
+    const query=game==='taohuayuan'?'?check&gpu=gl&muted=1&style='+(process.env.STYLE||'real'):'';
+    await page.goto('http://127.0.0.1:18641/'+version+'/'+game+'/'+query,{waitUntil:'domcontentloaded',timeout:90000});
     await page.waitForFunction(q=>!!document.querySelector(q+':not(:disabled)'),controls[game],{timeout:95000});
     await page.locator(controls[game]).evaluate(b=>b.click());
     await page.waitForFunction(()=>window.count>=6,null,{timeout:90000});
+    if(query){
+      const {style,views,glError}=await page.evaluate(()=>({style:inspector.style,...tourStats}));
+      if(style!==(process.env.STYLE||'real')||views!==2||glError)errors.push({style,views,glError});
+    }
     console.log(game,'frames',await page.evaluate(()=>window.count),errors.slice(0,4));
     if(errors.length)process.exitCode=1;
    }catch(e){console.error(game,e.message.slice(0,110),errors.slice(0,4));process.exitCode=1}

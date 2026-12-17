@@ -391,45 +391,51 @@ guide.sub('「写实」和「动画」的自动、流畅档采用移动端渲染
 guide.sub('水墨、听雨和高画质档','水墨、听雨和精细档')
 guide.save()
 
-# Full-space scenery for the realistic edition.
+# The realistic, ink and rain editions share the same scene geometry.
 scene = File('taohuayuan/wuling/scene.js')
 scene.src+='\n'+snippet('courtyard.js')+'\n'
-scene.sub('    this.detail=1;', """    this.real=data.style==='real';
+scene.sub('    this.detail=1;', """    this.classic=data.style!=='petal';
+    this.art=data.style==='ink'||data.style==='rain';
     this.detail=1;""")
 scene.sub('    this.capacity=this.items.reduce','    if(data.extend)encloseCourtyards(this);\n    this.capacity=this.items.reduce')
 scene.sub('      if((o.kind===2)!==water)continue;', '''      if((o.kind===2)!==water||o.extension&&!this.immersive)continue;''')
 scene.sub('        if(!water){\n          if(interior', '''        if(!water){
-          if(this.real&&this.immersive){
+          if(this.classic&&this.immersive){
             if(!interior&&X<-90&&Y>85&&Y<148&&radius<25)continue;
             if(interior&&Math.abs(X-eye.x)>18&&X<-80)continue;
             if(!interior&&id>=this.raw.rest.length)continue;
           }else if(id>=this.raw.rest.length)continue;
           if(interior''')
-scene.sub('    const eco=this.detail<.74;', '''    const scenic=this.stream&&this.real&&this.immersive;
+scene.sub('    const eco=this.detail<.74;', '''    const scenic=this.stream&&this.classic&&this.immersive;
     const eco=this.detail<.74;''')
 scene.sub('        const px=screen*radius/Math.max(.014,d);',snippet('scenic.js'))
 scene.sub('        if(o.kind===4&&radius<1.5', '        if(!scenic&&o.kind===4&&radius<1.5')
 scene.sub('        if(eco&&kind===4','        if(!scenic&&eco&&kind===4')
 scene.sub('        const lod=this.stream?',snippet('detail.js')+'this.stream?')
-scene.sub('        const range=this.stream&&o.mobileRange||o.ranges[lod];','''        const room=this.real&&this.immersive&&interior&&kind===16;
+scene.sub('        const range=this.stream&&o.mobileRange||o.ranges[lod];','''        const room=this.classic&&this.immersive&&interior&&kind===16;
         let range=o.ranges[lod];
-        if(shadow&&this.sunRegion!=null)range=o.ranges[2];
+        if(shadow&&this.sunRegion!=null)range=o.ranges[this.art&&kind===1?1:2];
         else if(room)range=o.ranges[0];
-        else if(scenic&&lod===2&&o.fieldRange)range=o.fieldRange;
+        else if(scenic&&o.fieldRange&&lod===2)range=o.fieldRange;
+        else if(scenic&&this.art&&o.fieldRange&&lod===1)range=o.ranges[2];
         else if(this.stream&&o.mobileRange)range=o.mobileRange;''')
 scene.save()
 world = File('taohuayuan/wuling/world.js')
 world.src+='\n'+snippet('grass.js')+'\n'
-world.sub('    this.canopy=initGeometry(gl,this.items);','    if(navigator.xr&&this.real)for(const o of this.items)fieldBlades(o);\n    this.canopy=initGeometry(gl,this.items);')
-world.sub('    super(data);',"    super({...data,extend:!!navigator.xr&&data.style==='real'});")
+world.sub('    this.canopy=initGeometry(gl,this.items);','    if(navigator.xr&&this.classic)for(const o of this.items)fieldBlades(o);\n    this.canopy=initGeometry(gl,this.items);')
+world.sub('    super(data);',"    super({...data,extend:!!navigator.xr&&data.style!=='petal'});")
 world.sub('scene.js?v=5','scene.js?v=6')
 world.sub('fast.mjs?v=5','fast.mjs?v=6')
 world.save()
 device = File('taohuayuan/wuling/device.js')
 device.sub('    const cssW=canvas.clientWidth', '''    world.immersive=!!xr;
+    if(xr&&art&&control.detail<1.51){
+      control={...control,fast:true};
+      if(world.detail!==control.detail)world.rebuild=true;
+    }
     // Small courtyard sets fit the full lighting path. Their furniture and
     // architectural trim are parts of one mesh, lost at coarser levels.
-    if(xr&&control.fast&&control.detail>.21&&world.real&&world.raw.cam[Math.min(5951,Math.floor(seconds*24))*32]<-80){
+    if(xr&&control.fast&&control.detail>.21&&world.classic&&!art&&world.raw.cam[Math.min(5951,Math.floor(seconds*24))*32]<-80){
       control={...control,fast:false,detail:1};
     }
     const cssW=canvas.clientWidth''')
@@ -508,12 +514,13 @@ index.save()
 scene=File('taohuayuan/wuling/scene.js')
 scene.sub('      this.tracks.animate(this.tick,this.m);', '''      // The full path writes wind transforms. Begin the next mobile segment
       // from rest so that seeking to a shot gives the same visible set.
-      if(this.immersive&&this.real&&control.fast&&this.sampleTick===null)this.m.set(this.raw.rest);
+      if(this.immersive&&this.classic&&control.fast&&this.sampleTick===null)this.m.set(this.raw.rest);
       this.tracks.animate(this.tick,this.m);''')
-scene.sub('    const span=Math.max(2.2,Math.min(85,length*1.388+1.54));', '''    const grove=control.fast&&this.real&&this.immersive;
-    const span=grove?55:Math.max(2.2,Math.min(85,length*1.388+1.54));
-    const center=grove?vec(0,pos.y< -37?-66:pos.y<54?1:110,3):aim;
-    this.sunRegion=grove?center.y+(this.sun.y<0?1000:0):null;''')
+scene.sub('    const span=Math.max(2.2,Math.min(85,length*1.388+1.54));', '''    const grove=control.fast&&this.classic&&this.immersive;
+    const room=grove&&pos.x< -80;
+    const span=room?20:grove?55:Math.max(2.2,Math.min(85,length*1.388+1.54));
+    const center=room?vec(pos.x< -135?-151:-114,118,2):grove?vec(0,pos.y< -37?-66:pos.y<54?1:110,3):aim;
+    this.sunRegion=grove?(room?center.x:center.y)+(this.sun.y<0?1000:0):null;''')
 scene.sub('const sunPos=aim.clone()', 'const sunPos=center.clone()')
 scene.sub('lookAt(sunPos,aim,UP)','lookAt(sunPos,center,UP)')
 scene.sub('      if(shadow&&(kind===3', '''      if(shadow&&this.sunRegion!=null&&(o.morph||!(kind===1||kind===7||kind===16)))continue;
@@ -561,13 +568,103 @@ scene.sub('    this.items=readMeshes(data.geometry,this.raw.byMesh);', '''    th
     if(hull?.kind===7&&hull.n===42488)hull.ranges.fill(hull.ranges[0]);''')
 scene.save()
 for file, old, new in [
-    ('world.js','scene.js?v=6','scene.js?v=7'),
-    ('native.js',"from './scene.js'","from './scene.js?v=7'"),
-    ('device.js','world.js?v=6','world.js?v=7'),
-    ('main.js','device.js?v=6','device.js?v=7'),
-    ('main.js',"from './native.js'","from './native.js?v=7'"),
-    ('index.html','main.js?v=6','main.js?v=7'),
+    ('world.js','scene.js?v=6','scene.js?v=8'),
+    ('world.js','fast.mjs?v=6','fast.mjs?v=8'),
+    ('device.js','fast.mjs?v=6','fast.mjs?v=8'),
+    ('native.js',"from './scene.js'","from './scene.js?v=8'"),
+    ('device.js','world.js?v=6','world.js?v=8'),
+    ('main.js','device.js?v=6','device.js?v=8'),
+    ('main.js',"from './native.js'","from './native.js?v=8'"),
+    ('index.html','main.js?v=6','main.js?v=8'),
 ]:
     source = File('taohuayuan/wuling/'+file)
     source.sub(old,new)
     source.save()
+
+# Ink's WASM brush changes the lens as well as the wind. Apply it on every
+# interpolated camera sample, even between two successive animation poses.
+scene=File('taohuayuan/wuling/scene.js')
+scene.sub('if(!control.fast||this.sampleTick!==f)', 'if(!control.fast||this.sampleTick!==f||this.conduct&&this.brushTime!==seconds)')
+scene.sub('vegetation(this.raw,this.m,this.time,control.fast)', 'vegetation(this.raw,this.m,this.time,control.fast&&!this.weatherAt)')
+scene.sub('      if(this.conduct)this.conduct(v,this.time);', """      if(this.conduct){
+        this.conduct(v,this.time);
+        this.brushTime=seconds;
+        this.brushLens=v;
+      }""")
+scene.sub('    if(this.weatherAt)this.weatherAt', '''    else if(this.conduct)v.set(this.brushLens);
+    if(this.weatherAt)this.weatherAt''')
+scene.sub("from './brush.js'", "from './brush.js?v=8'")
+scene.save()
+brush=File('taohuayuan/wuling/brush.js')
+# The courtyard extension replaces scene.m after opening the brush. Only
+# original pose IDs exist in the WASM heap. Leave the extra trees untouched.
+brush.sub('    matrices.set(m);','    matrices.set(scene.m.subarray(0,matrices.length));')
+brush.sub('    m.set(matrices);','    scene.m.set(matrices);')
+brush.save()
+
+device=File('taohuayuan/wuling/device.js')
+device.sub("const sharp=['ink','rain'].includes(canvas.dataset.style)?", """const art=['ink','rain'].includes(canvas.dataset.style);
+  const sharp=art?""")
+device.sub('if(!control.fast&&(!base','if((!control.fast||art)&&(!base')
+# Allocate the film mirror only when a full-quality shot needs it.
+device.sub('wet.free();mirror.free()', 'wet.free();mirror?.free();mirror=null')
+device.sub('      mirror=target(g,Math.ceil(w*.51),Math.ceil(h*.51),false,hdr);', '')
+device.sub('    if(overWater)drawBackground(mirror,2);', """    if(overWater){
+      mirror??=target(g,Math.ceil(w*.51),Math.ceil(h*.51),false,hdr);
+      drawBackground(mirror,2);
+    }""")
+device.sub('paint,bind,use,target);','paint,bind,use,target,art?artPasses():null);')
+# Split the original eye pass at its framebuffer boundaries, keeping depth
+# copies, water bindings and the final grading common to both renderers.
+device.sub('      set(wet);','''      copyPlate();
+      use(river,0);
+      bind(4,mirror.color,river.reflection);
+      bindWater(river);
+      g.uniform4fv(river.boat,v,28,4);
+      world.draw(river,0,true);
+    }
+    resolveEye(xr,viewport,overWater,xr&&sharp?sharp:cinema);
+  }
+  function copyPlate(){
+      set(wet);''')
+device.between('      use(river,0);\n      bind(4,mirror.color,river.reflection);bind(5,base.color',
+               '    if(xr){\n      g.bindFramebuffer', '''  }
+  function bindWater(p){
+    bind(5,base.color,p.baseMap);bind(6,base.depth,p.underneath);
+    g.uniform4fv(p.taps,world.waves);
+  }
+  function resolveEye(xr,viewport,overWater,grade){
+    const {v}=world;
+''')
+device.sub('    const grade=xr&&sharp?sharp:cinema;\n','')
+device.sub("  progress(1,'done');",snippet('art.js')+"\n  progress(1,'done');")
+device.save()
+
+fast=File('taohuayuan/fast.mjs')
+fast.sub('paint,bind,use,target){','paint,bind,use,target,art){')
+fast.sub('vec3 grade(vec3 c){', 'vec3 grade(vec3 c){\n      if(INK||RAIN)return c;')
+fast.sub('const litSource=grade+', 'const litSource=art?art.pigment:grade+')
+fast.sub('const river=program(g,vert,grade+', 'const river=program(g,vert,art?art.surface:grade+')
+fast.sub('target(g,896,832,false,false)', 'target(g,896,832,false,!!art?.hdr)')
+fast.sub('target(g,416,384,false,false)', 'target(g,art?576:416,art?528:384,false,!!art?.hdr)')
+fast.sub('      bind(4,mirror.color,p.reflection)', '''      bind(4,mirror.color,p.reflection)
+      art?.bindWater(p)''')
+fast.sub('      g.viewport(v.x,v.y,v.z,v.w)', '''      if(art)art.begin()
+      else g.viewport(v.x,v.y,v.z,v.w)''')
+fast.sub('      if(water)draw(river,water)', '      if(!art&&water)draw(river,water)')
+fast.sub('''      g.drawArrays(g.TRIANGLES,0,3)
+    }
+  }
+  render.dispose=()=>{''','''      g.drawArrays(g.TRIANGLES,0,3)
+      if(art){
+        const wet=!!water?.length
+        if(wet){art.copyPlate();draw(river,water)}
+        art.finish(xr,v,wet)
+        g.enable(g.DEPTH_TEST)
+        world.batches+=wet?2:1
+      }
+    }
+  }
+  render.dispose=()=>{
+    art?.dispose()''')
+fast.save()
