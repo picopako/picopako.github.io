@@ -6,7 +6,7 @@ out=${1:?Usage: ./build-pages.sh /absolute/new-directory}
 [[ "$out" == /* && ! -e "$out" ]] || { echo 'Use a new absolute directory.' >&2; exit 1; }
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/picopako-pages"
 mkdir -p "$cache" "$out"
-cp index.html app.js i18n.js style.css "$out/"
+cp _redirects index.html app.js i18n.js style.css "$out/"
 cp -R assets "$out/"
 printf '%s\n' '<!doctype html><meta charset="utf-8"><title>404</title><a href="/">404 · PicoPako</a>' > "$out/404.html"
 while read -r project rev dir; do
