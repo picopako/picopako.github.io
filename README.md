@@ -29,6 +29,7 @@
 | 城堡速降 · Bellows XR | [Pages](https://picopako.pages.dev/citadel-downhill/) | [GitHub](https://github.com/picopako/citadel-downhill) | [Dara Adedeji](https://github.com/SunkenInTime/citadel-downhill) |
 | 桃花源记 · PICO 版 | [Pages](https://picopako.pages.dev/taohuayuan/) | [GitHub](https://github.com/picopako/taohuayuan/tree/pico-edition) | 陶渊明原文，李立宏朗读，[宝玉原作](https://github.com/JimLiu/taohuayuan) |
 | 星海漫游 | [Pages](https://picopako.pages.dev/starflight/) | [GitHub](https://github.com/picopako/starflight) | [天文影像与软件来源](https://github.com/picopako/starflight/blob/main/public/credits.txt) |
+| 蜀道难 | [Pages](https://picopako.pages.dev/shudaonan/) | [GitHub](https://github.com/picopako/shudaonan) | [美术、朗诵与配乐来源](https://github.com/picopako/shudaonan/blob/main/public/credits.txt) |
 
 开发与真机测试：[PICO Space Pro 手势与注视输入验收](docs/pico-input.md)。
 

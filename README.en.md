@@ -23,6 +23,7 @@ Pages entries below were verified. Previews are from a normal browser or simulat
 | Citadel Downhill · Bellows XR | [Pages](https://picopako.pages.dev/citadel-downhill/) | [GitHub](https://github.com/picopako/citadel-downhill) | [Dara Adedeji](https://github.com/SunkenInTime/citadel-downhill) |
 | Peach Blossom Spring · PICO | [Pages](https://picopako.pages.dev/taohuayuan/) | [GitHub](https://github.com/picopako/taohuayuan/tree/pico-edition) | 陶淵明・桃花源記 (original text) |
 | Starflight | [Pages](https://picopako.pages.dev/starflight/) | [GitHub](https://github.com/picopako/starflight) | [Imagery and software credits](https://github.com/picopako/starflight/blob/main/public/credits.txt) |
+| The Hard Road to Shu | [Pages](https://picopako.pages.dev/shudaonan/) | [GitHub](https://github.com/picopako/shudaonan) | [Art, narration and music credits](https://github.com/picopako/shudaonan/blob/main/public/credits.txt) |
 
 Cloudflare Pages hosts the hub and the pinned builds in `projects.lock`. The headset hero is AI-generated concept art inspired by the [PICO product page](https://www.picoxr.com/cn/products/pico-space-pro). This is an independent community project.
 
