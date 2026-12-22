@@ -14,9 +14,6 @@ build_tag="v${build_date}.${build_count} · ${build_hash}"
 sed -i.bak "s|__PICOPAKO_BUILD__|${build_tag}|g" "$out/index.html"
 rm "$out/index.html.bak"
 echo "Stamped homepage version: $build_tag"
-build_hash=$(git rev-parse --short HEAD 2>/dev/null || echo dev)
-sed -i.bak "s|__BUILD_HASH__|$build_hash|g" "$out/index.html"
-rm "$out/index.html.bak"
 cp -R assets "$out/"
 printf '%s\n' '<!doctype html><meta charset="utf-8"><title>404</title><a href="/">404 · PicoPako</a>' > "$out/404.html"
 while read -r project rev dir; do
