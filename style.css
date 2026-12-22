@@ -185,4 +185,8 @@ dialog b { color: var(--blue) }
 article[hidden], .controls button[hidden] { display: none; }
 .draft-notice { color: #ffd48a; border: 1px solid #805a29; border-radius: 12px; padding: 12px 15px; margin: 0 0 18px; }
 .release-note { width: fit-content; color: #becdf1; border: 1px solid #3b5076; border-radius: 12px; padding: 3px 8px; font-size: 12px; margin: -6px 0 12px; }
+.build-version { display: inline-flex; align-items: center; width: fit-content; margin: 10px 0 0; padding: 3px 10px; border-radius: 999px; font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: #dbe6ff; background: rgba(15, 25, 48, .72); border: 1px solid rgba(130, 165, 230, .42); letter-spacing: .02em; }
 .actions a[aria-disabled=true] { opacity: .58; cursor: not-allowed; }
+.build-version { display: inline-block; width: fit-content; font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; color: #9fc5f8; background: #0c172ab8; border: 1px solid #304b73; border-radius: 999px; padding: 4px 10px; }
+.hero .build-version { margin-top: 12px; }
+footer .build-version { margin-left: auto; }

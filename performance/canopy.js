@@ -9,7 +9,7 @@ function packCanopy(gl,items,attribute){
   for(const o of meshes){
     const ranges=new Set([o.fieldRange||o.ranges[2]])
     if(gl.canvas.dataset.style!=='real'&&o.fieldRange)ranges.add(o.ranges[2])
-    if([1,4,7,16].includes(o.kind))ranges.add(o.ranges[1])
+    if([1,4,7,11,16,17,19].includes(o.kind))ranges.add(o.ranges[1])
     for(const range of ranges)parts.push({o,range})
   }
   if(!parts.length || parts.length>gl.getParameter(gl.MAX_TEXTURE_SIZE))return

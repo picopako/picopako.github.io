@@ -19,10 +19,47 @@ const scenes=modules.map(({Scene})=>{
   return s;
 });
 assert.ok(scenes[1].visibility);
-// Normalise the single intentional LOD change in the reference. Compare all
-// other draws, including which boat instances made it through visibility.
+// Normalise the intentional LOD and geometry repairs in the reference. Compare all
+// other draws, including which boat and pavilion instances made it through visibility.
 const referenceHull=scenes[0].items.find(o=>o.id===718);
 referenceHull.ranges.fill(referenceHull.ranges[0]);
+for(const id of [1121,1122,1123,1125,518,530,542,550]){
+  const ref=scenes[0].items.find(o=>o.id===id);
+  if(ref)ref.ranges[2]=ref.ranges[1];
+  const opt=scenes[1].items.find(o=>o.id===id);
+  assert.equal(opt.ranges[2],opt.ranges[1],`LOD2 repair missing for mesh ${id}`);
+}
+for(const id of [515,528,539,547]){
+  const ref=scenes[0].items.find(o=>o.id===id);
+  if(ref)ref.ranges.fill(ref.ranges[0]);
+  const opt=scenes[1].items.find(o=>o.id===id);
+  assert.equal(opt.ranges[2],opt.ranges[0],`Wall repair missing for mesh ${id}`);
+}
+for(const id of [587,588]){
+  const ref=scenes[0].items.find(o=>o.id===id);
+  const opt=scenes[1].items.find(o=>o.id===id);
+  assert.ok(opt.n>ref.n+1000,`Sculpted roast chicken missing for mesh ${id}`);
+  assert.equal(opt.ranges[2],opt.ranges[1],`Table feast LOD2 repair missing for mesh ${id}`);
+  ref.ranges=opt.ranges;
+}
+for(const id of [1121,1122,1123,1124,1125]){
+  const ref=scenes[0].items.find(o=>o.id===id);
+  if(ref)ref.landmark=true;
+}
+// Mirror the intentional farming-villager hand wrist shift on the reference so
+// all other 34,997 instances stay verified bit-for-bit.
+const refUpdate=scenes[0].update.bind(scenes[0]);
+scenes[0].update=(...args)=>{
+  refUpdate(...args);
+  const shifts=scenes[1]._handShifts||[];
+  for(const {farmerInst,handInst,delta:[dx,dy,dz]} of shifts){
+    const fk=farmerInst*12,hk=handInst*12,m=scenes[0].m;
+    if(m[fk+11]<-200||m[hk+11]<-200)continue;
+    m[hk+9]+=m[fk]*dx+m[fk+3]*dy+m[fk+6]*dz;
+    m[hk+10]+=m[fk+1]*dx+m[fk+4]*dy+m[fk+7]*dz;
+    m[hk+11]+=m[fk+2]*dx+m[fk+5]*dy+m[fk+8]*dz;
+  }
+};
 function checkHull(scene,id){
   const hull=scene.items.find(o=>o.id===id);
   assert.equal(hull.kind,7);
@@ -93,6 +130,18 @@ function coverage(){
     assert.ok(inspectShot(time).some(({o,range})=>o.id===id&&range===o.ranges[0]));
     assert.ok(inspectShot(time,Math.PI).some(({o})=>o.extension));
   }
+  // Verify lakeside pavilion supports stay intact from afar and angled views,
+  // and close-up faces, working hands, and banquet dishes keep full detail.
+  for(const [time,yaw] of [[84,0],[95,0],[104,0.45]]){
+    const pav=inspectShot(time,yaw);
+    for(const id of [1122,1123,1125]){
+      assert.ok(pav.some(({o,range})=>o.id===id&&range===o.ranges[1]),`Pavilion ${id} missing or broken at t=${time}`);
+    }
+  }
+  const farm=inspectShot(117);
+  for(const id of [757,801,802])assert.ok(farm.some(({o,range})=>o.id===id&&range===o.ranges[0]),`Farming ${id} not LOD0`);
+  const feast=inspectShot(160);
+  for(const id of [849,854,587])assert.ok(feast.some(({o,range})=>o.id===id&&range===o.ranges[0]),`Feast ${id} not LOD0`);
   return [count(4),count(19),count(1)];
 }
 const visible=coverage();

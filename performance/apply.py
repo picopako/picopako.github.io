@@ -707,7 +707,7 @@ tracks=File('taohuayuan/wuling/tracks.js')
 tracks.sub('  const a = lookup ? lookup[i] : i\n  const b = t ? (lookup ? lookup[i + 1] : i + 1) : a',
            '''  const a = lookup ? lookup[i] : i
   const b = t ? (lookup ? lookup[i + 1] : i + 1) : a
-  if (a === b && track._dst === dst && track._key === a) return
+  if (!track._live && a === b && track._dst === dst && track._key === a) return
   track._dst = dst
   track._key = a === b ? a : -1''')
 tracks.sub('''  if (rank) {
@@ -767,7 +767,10 @@ tracks.sub('  return { animate, deform, shapes, morphIds: new Set(shapes.keys())
   function reset() {
     for (const pose of poses) pose._key = -1
   }
-  return { animate, deform, shapes, animated, reset, morphIds: new Set(shapes.keys()) }''')
+  function keepLive(instSet) {
+    for (const pose of poses) if (instSet.has(pose.offset / 12)) pose._live = true
+  }
+  return { animate, deform, shapes, animated, reset, keepLive, morphIds: new Set(shapes.keys()) }''')
 tracks.save()
 
 scene=File('taohuayuan/wuling/scene.js')
@@ -778,12 +781,14 @@ scene.sub('    if(data.style!==\'ink\')restorePalette(this.items,data.geometry);
 scene.sub('this.visibility?.sample();', 'this.visibility?.sample(!control.fast||!!this.conduct||!!this.weatherAt);')
 scene.sub('if(this.immersive&&control.fast&&this.sampleTick===null)this.m.set(this.raw.rest);',
           'if(this.immersive&&control.fast&&this.sampleTick===null){this.m.set(this.raw.rest);this.tracks.reset?.();}')
+scene.sub('      this.tracks.animate(this.tick,this.m);',
+          '      this.tracks.animate(this.tick,this.m);\n      syncFarmingHands(this);')
 scene.sub('if(!water&&kind!==3&&kind!==19&&kind!==9&&d-radius>58)continue;',
-          'if(!water&&kind!==3&&kind!==19&&kind!==9&&d-radius>(o.landmark?68:58))continue;')
+          'if(!water&&kind!==3&&kind!==19&&kind!==9&&d-radius>(scenic&&o.landmark?68:58))continue;')
 scene.sub('if((kind===1||kind===7)&&d-radius>38)continue;',
-          'if((kind===1||kind===7)&&!o.landmark&&d-radius>38)continue;')
+          'if((kind===1||kind===7)&&!(scenic&&o.landmark)&&d-radius>38)continue;')
 scene.sub('if(kind===5&&radius<.16&&d>10)continue;',
-          'if(kind===5&&radius<.16&&d>14)continue;')
+          'if(kind===5&&radius<.16&&d>(scenic?14:10))continue;')
 # Pre-allocate scratch math objects to avoid per-frame GC spikes.
 scene.sub('    this.shadowSize=2048;', '''    this.shadowSize=2048;
     this._v=new Float32Array(32);this._frustum=new Frustum();
@@ -826,6 +831,7 @@ scene.save()
 fast=File('taohuayuan/fast.mjs')
 fast.sub('const close=world.focus<5&&b.range!==o.ranges[2]\n          const interval=close?1:o.kind===5?12:4',
          'const close=world.focus<7.5&&b.range!==o.ranges[2]\n          const interval=close?1:4')
+fast.sub('if(k==25||k==23)c+=', 'if(k==13)c+=vec3(.16,.09,.035)*pow(sat(dot(n,normalize(vec3(.35,-.52,.78)-d))),28.);\n      if(k==25||k==23)c+=')
 fast.sub('reflectedVP.clone().invert().elements', 'inverse.copy(reflectedVP).invert().elements')
 fast.save()
 
