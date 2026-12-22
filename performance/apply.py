@@ -142,7 +142,7 @@ for path in [
     engine.save()
 
 ticket = File('hogwarts/ride.js')
-ticket.sub('(11420428/1e6)', f"({(root / 'hogwarts/scenery.bin').stat().st_size}/1e6)")
+ticket.sub('(11425165/1e6)', f"({(root / 'hogwarts/scenery.bin').stat().st_size}/1e6)")
 ticket.save()
 
 mountains = File('open-shanshui/app.mjs')
